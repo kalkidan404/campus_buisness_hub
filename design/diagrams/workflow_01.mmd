@@ -1,0 +1,19 @@
+flowchart TD
+  start([Owner registers account]) --> form[Owner submits business form]
+  form --> val{Valid?}
+  val -- No --> form
+  val -- Yes --> pend[Status = pending]
+  pend --> notify[Admin sees it in Approvals]
+  notify --> review[Admin reviews submission]
+  review --> dec{Decision}
+  dec -- Approve --> appr[Status = approved - public]
+  dec -- Reject with reason --> rej[Status = rejected]
+  appr --> n1[Notify owner]
+  rej --> n2[Notify owner with reason]
+  n2 --> edit[Owner edits and resubmits]
+  edit --> pend
+  appr --> maybe{Policy violation later?}
+  maybe -- Yes --> susp[Admin suspends - hidden]
+  susp --> reinst{Resolved?}
+  reinst -- Yes --> appr
+  maybe -- No --> done([Remains public])

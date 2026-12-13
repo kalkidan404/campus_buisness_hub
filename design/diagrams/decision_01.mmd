@@ -1,0 +1,8 @@
+flowchart TD
+  a{Role} -- student --> b{Came from a protected action?}
+  b -- Yes --> c[Return to that page]
+  b -- No --> d[Marketplace]
+  a -- owner --> e{Has business?}
+  e -- No --> f[Business registration form]
+  e -- Yes --> g[Owner dashboard]
+  a -- admin --> h[Admin dashboard]

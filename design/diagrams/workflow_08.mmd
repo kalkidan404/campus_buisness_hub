@@ -1,0 +1,9 @@
+flowchart LR
+  land[Landing page] --> cat[Pick category] --> mk[Marketplace results]
+  land --> q[Type keyword] --> mk
+  mk --> filter[Refine: category, sort, page] --> mk
+  mk --> card[Open business card] --> prof[Business profile]
+  prof --> lst[Open listing detail]
+  lst --> book{Bookable service?}
+  book -- Yes --> bk[Request booking - login required]
+  book -- No --> contact[Use contact info]

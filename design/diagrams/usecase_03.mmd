@@ -1,0 +1,14 @@
+flowchart LR
+  O[Business Owner]
+  UC07([UC-07 Submit Business Registration])
+  UC09([UC-09 Manage Business Profile])
+  UC10([UC-10 Publish Announcement])
+  UC11([UC-11 Manage Listings])
+  UC14([UC-14 Respond to Booking])
+  O --> UC07
+  O --> UC09
+  O --> UC10
+  O --> UC11
+  O --> UC14
+  UC10 -. requires approved .-> UC07
+  UC11 -. requires approved .-> UC07

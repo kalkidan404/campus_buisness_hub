@@ -1,0 +1,13 @@
+flowchart TD
+  a([Student views bookable service]) --> login{Logged in?}
+  login -- No --> l[Go to Login then return] --> b
+  login -- Yes --> b[Choose preferred date and details]
+  b --> v{BR-05 and duplicate check}
+  v -- Fail --> err[Show error] --> b
+  v -- Pass --> p[Create booking: pending]
+  p --> n1[Notify owner]
+  n1 --> own{Owner action}
+  p --> stud{Student cancels?}
+  stud -- Yes --> c[Status = cancelled] --> n3[Notify owner]
+  own -- Accept --> ac[Status = accepted] --> n2[Notify student]
+  own -- Decline --> de[Status = declined] --> n2

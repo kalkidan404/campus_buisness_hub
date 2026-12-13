@@ -1,0 +1,151 @@
+erDiagram
+  users ||--o| businesses : "owns (one per owner)"
+  categories ||--o{ businesses : classifies
+  businesses ||--o{ business_images : has
+  businesses ||--o{ announcements : publishes
+  businesses ||--o{ listings : offers
+  listings ||--o{ listing_images : has
+  listings ||--o{ bookings : "booked via"
+  users ||--o{ bookings : "requests (student)"
+  businesses ||--o{ bookings : receives
+  users ||--o{ reviews : writes
+  businesses ||--o{ reviews : receives
+  reviews ||--o{ review_reports : "reported by"
+  users ||--o{ review_reports : files
+  users ||--o{ notifications : receives
+  users ||--o{ activity_logs : performs
+  users ||--o{ businesses : "reviews (reviewed_by)"
+  users ||--o{ review_reports : "resolves (resolved_by)"
+
+  users {
+    bigint id PK
+    varchar full_name
+    varchar email UK
+    varchar password_hash
+    varchar phone
+    varchar telegram_handle
+    enum role
+    boolean is_active
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz last_login_at
+  }
+  categories {
+    bigint id PK
+    varchar name UK
+    int sort_order
+    boolean is_active
+    timestamptz created_at
+  }
+  businesses {
+    bigint id PK
+    bigint owner_id FK
+    bigint category_id FK
+    varchar name
+    text description
+    varchar location_description
+    varchar opening_hours
+    varchar contact_phone
+    varchar contact_telegram
+    varchar logo_path
+    varchar cover_path
+    enum status
+    varchar status_reason
+    bigint reviewed_by FK
+    timestamptz reviewed_at
+    timestamptz submitted_at
+    numeric rating_avg
+    int rating_count
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  business_images {
+    bigint id PK
+    bigint business_id FK
+    varchar file_path
+    int sort_order
+    varchar alt_text
+  }
+  announcements {
+    bigint id PK
+    bigint business_id FK
+    varchar title
+    text body
+    timestamptz created_at
+  }
+  listings {
+    bigint id PK
+    bigint business_id FK
+    enum listing_type
+    varchar name
+    text description
+    numeric price
+    varchar price_note
+    enum availability_status
+    boolean accepts_bookings
+    boolean is_archived
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  listing_images {
+    bigint id PK
+    bigint listing_id FK
+    varchar file_path
+    int sort_order
+    varchar alt_text
+  }
+  bookings {
+    bigint id PK
+    bigint listing_id FK
+    bigint business_id FK
+    bigint student_id FK
+    date preferred_date
+    varchar details
+    enum status
+    varchar decline_reason
+    timestamptz responded_at
+    timestamptz cancelled_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  reviews {
+    bigint id PK
+    bigint business_id FK
+    bigint student_id FK
+    smallint rating
+    varchar comment
+    enum status
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  review_reports {
+    bigint id PK
+    bigint review_id FK
+    bigint reporter_id FK
+    enum reason
+    varchar details
+    enum status
+    bigint resolved_by FK
+    timestamptz resolved_at
+    timestamptz created_at
+  }
+  notifications {
+    bigint id PK
+    bigint user_id FK
+    enum type
+    varchar title
+    varchar message
+    varchar related_type
+    bigint related_id
+    boolean is_read
+    timestamptz created_at
+  }
+  activity_logs {
+    bigint id PK
+    bigint actor_id FK
+    varchar action
+    varchar entity_type
+    bigint entity_id
+    jsonb details
+    timestamptz created_at
+  }

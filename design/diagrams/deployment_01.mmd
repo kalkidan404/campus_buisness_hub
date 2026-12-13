@@ -1,0 +1,7 @@
+flowchart LR
+  U[Browser] -->|HTTPS 443| N[Nginx]
+  N -->|/ static build| S[frontend/dist]
+  N -->|/api/v1| G[Gunicorn - Flask]
+  N -->|/uploads| F[(Uploads dir)]
+  G --> P[(PostgreSQL)]
+  G --> F

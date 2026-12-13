@@ -1,0 +1,28 @@
+flowchart LR
+  V[Visitor]
+  S[Student]
+  O[Business Owner]
+  A[Administrator]
+  S -. inherits .-> V
+  subgraph CBH[Campus Business Hub]
+    UC05([UC-05 Browse and Search])
+    UC06([UC-06 View Business Profile])
+    UC01([UC-01 Register])
+    UC02([UC-02 Log In])
+    UC03([UC-03 Log Out])
+    UC04([UC-04 Manage Account])
+    UC15([UC-15 Receive Notifications])
+  end
+  V --> UC05
+  V --> UC06
+  V --> UC01
+  V --> UC02
+  S --> UC03
+  S --> UC04
+  S --> UC15
+  O --> UC03
+  O --> UC04
+  O --> UC15
+  A --> UC03
+  A --> UC04
+  A --> UC15

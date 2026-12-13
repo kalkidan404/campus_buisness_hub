@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor S as Student
+  participant UI as React SPA
+  participant API as Flask API
+  participant SV as booking_service
+  participant DB as PostgreSQL
+  S->>UI: Submit booking form
+  UI->>API: POST /api/v1/bookings (cookie + CSRF)
+  API->>API: login_required, roles_required student, validate body
+  API->>SV: create_booking(student, payload)
+  SV->>DB: load listing + business, check rules (DT-01)
+  alt rule fails
+    SV-->>API: DomainError(code)
+    API-->>UI: 4xx error envelope
+  else ok
+    SV->>DB: INSERT booking(pending), INSERT notification(owner), INSERT activity_log
+    SV-->>API: booking
+    API-->>UI: 201 booking
+  end
+  UI-->>S: Confirmation + link to My Bookings

@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> pending: student submits
+  pending --> accepted: owner accepts
+  pending --> declined: owner declines
+  pending --> cancelled: student cancels
+  accepted --> [*]
+  declined --> [*]
+  cancelled --> [*]

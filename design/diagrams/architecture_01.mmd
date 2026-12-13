@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph Client[Browser - mobile or desktop]
+    SPA[React SPA<br/>React Router, Bootstrap 5 + design tokens]
+  end
+  subgraph Server[Linux server]
+    RP[Reverse proxy - Nginx<br/>HTTPS, static files, /api proxy]
+    API[Flask API - Gunicorn<br/>blueprints + services]
+    FS[(Uploads directory)]
+  end
+  DB[(PostgreSQL)]
+  SPA -- HTTPS JSON + cookies --> RP
+  RP -- /api/v1 --> API
+  RP -- /uploads static --> FS
+  API --> DB
+  API --> FS

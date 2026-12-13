@@ -1,0 +1,14 @@
+flowchart LR
+  S[Student]
+  UC12([UC-12 Submit Booking Request])
+  UC13([UC-13 View Bookings and Cancel])
+  UC16([UC-16 Submit or Edit Review])
+  UC17([UC-17 Report Review])
+  UC02([UC-02 Log In])
+  S --> UC12
+  S --> UC13
+  S --> UC16
+  S --> UC17
+  UC12 -. include .-> UC02
+  UC16 -. include .-> UC02
+  UC17 -. include .-> UC02

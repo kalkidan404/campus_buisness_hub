@@ -1,0 +1,7 @@
+flowchart TD
+  a[Admin manages category] --> b{Action}
+  b -- Rename/reorder --> ok[Allowed]
+  b -- Deactivate --> ok2[Hidden from filters and new registrations; existing businesses keep it]
+  b -- Delete --> c{Any business uses it?}
+  c -- Yes --> no[Blocked: deactivate instead]
+  c -- No --> del[Allowed]

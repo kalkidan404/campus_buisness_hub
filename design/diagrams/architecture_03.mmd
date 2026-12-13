@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor A as Admin
+  participant UI as React SPA
+  participant API as Flask API
+  participant DB as PostgreSQL
+  A->>UI: Click Approve
+  UI->>API: POST /api/v1/admin/businesses/{id}/approve
+  API->>API: roles_required admin
+  API->>DB: BEGIN then SELECT business FOR UPDATE
+  alt status is not pending
+    API-->>UI: 409 INVALID_STATE
+  else
+    API->>DB: UPDATE status=approved, reviewed_by, reviewed_at
+    API->>DB: INSERT notification(owner), INSERT activity_log, COMMIT
+    API-->>UI: 200 business
+  end

@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> pending: owner submits
+  pending --> approved: admin approves
+  pending --> rejected: admin rejects with reason
+  rejected --> pending: owner edits and resubmits
+  approved --> suspended: admin suspends with reason
+  suspended --> approved: admin reinstates

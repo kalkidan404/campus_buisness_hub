@@ -1,0 +1,289 @@
+/* =====================================================================
+   Campus Business Hub — Design Tokens (single source of truth)
+   Visual identity: Jellyfish (approved 2026-12-13)
+
+   Layers:
+     1. Palette primitives  — the five approved colours (do not change).
+     2. Derived primitives  — neutral and status extensions.
+     3. Semantic tokens     — what components use. Components NEVER use hex.
+     4. Non-colour tokens   — type, space, radius, shadow, motion, z-index.
+     5. Bootstrap bridge    — maps tokens onto Bootstrap 5.3 CSS variables.
+
+   Theme switch: <html data-theme="light|dark">. An inline script in
+   index.html sets it before first paint from localStorage "cbh-theme",
+   falling back to prefers-color-scheme (FR-UI-01, FR-UI-02).
+   ===================================================================== */
+
+/* ---------- 1. Approved palette primitives ---------- */
+:root {
+  --cbh-phlox:        #CAA9F3;
+  --cbh-verbena:      #B37AD4;
+  --cbh-periwinkle:   #7997E6;
+  --cbh-atlantis:     #206ABC;
+  --cbh-phthalo-blue: #0E155E;
+
+  --cbh-gradient-signature: linear-gradient(135deg, #CAA9F3 0%, #B37AD4 30%, #7997E6 60%, #206ABC 100%);
+
+  /* ---------- 2. Derived primitives (extensions) ---------- */
+  --cbh-d-light-bg:             #F8F5FD;
+  --cbh-d-light-bg-sunken:      #EDE5F8;
+  --cbh-d-light-surface:        #FFFFFF;
+  --cbh-d-light-surface-raised: #F1EBFB;
+  --cbh-d-light-border:         #DDD3EF;
+  --cbh-d-light-border-strong:  #767CB6;
+  --cbh-d-light-muted:          #4A4F8A;
+  --cbh-d-light-primary-hover:  #1A5699;
+  --cbh-d-light-focus:          #7A3FB0;
+  --cbh-d-light-danger:         #A32030;
+  --cbh-d-light-danger-hover:   #861927;
+  --cbh-d-light-danger-bg:      #F9DDE0;
+  --cbh-d-light-success-text:   #1B6B47;
+  --cbh-d-light-success-bg:     #E1F2EA;
+  --cbh-d-light-warning-text:   #7A4A00;
+  --cbh-d-light-warning-bg:     #FBE9C6;
+
+  --cbh-d-dark-bg-sunken:       #080C3D;
+  --cbh-d-dark-surface:         #18207A;
+  --cbh-d-dark-surface-raised:  #222C94;
+  --cbh-d-dark-border:          #2C3590;
+  --cbh-d-dark-border-strong:   #5A64B8;
+  --cbh-d-dark-text:            #F4EFFC;
+  --cbh-d-dark-muted:           #C3C6EE;
+  --cbh-d-dark-primary-hover:   #D9C0F7;
+  --cbh-d-dark-danger:          #C0364A;
+  --cbh-d-dark-danger-hover:    #D4485C;
+  --cbh-d-dark-danger-text:     #FF9AA5;
+  --cbh-d-dark-danger-bg:       #3A1230;
+  --cbh-d-dark-success-text:    #8FE0B5;
+  --cbh-d-dark-success-bg:      #0F3A4A;
+  --cbh-d-dark-warning-text:    #F5D27A;
+  --cbh-d-dark-warning-bg:      #3A2F4F;
+}
+
+/* ---------- 3. Semantic tokens: LIGHT (default) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg:              var(--cbh-d-light-bg);
+  --color-bg-sunken:       var(--cbh-d-light-bg-sunken);
+  --color-surface:         var(--cbh-d-light-surface);
+  --color-surface-raised:  var(--cbh-d-light-surface-raised);
+  --color-inverse-bg:      var(--cbh-phthalo-blue);
+  --color-inverse-text:    var(--cbh-d-dark-text);
+
+  --color-border:          var(--cbh-d-light-border);
+  --color-border-strong:   var(--cbh-d-light-border-strong); /* 3.65:1 on bg */
+  --color-divider:         var(--cbh-d-light-border);
+
+  --color-text:            var(--cbh-phthalo-blue); /* 15.1:1 on bg */
+  --color-text-muted:      var(--cbh-d-light-muted); /* 7.0:1 on bg */
+  --color-text-decorative: var(--cbh-d-light-border-strong);
+  --color-text-link:       var(--cbh-atlantis);     /* 5.1:1 on bg */
+  --color-text-link-hover: var(--cbh-d-light-primary-hover);
+
+  --color-primary:         var(--cbh-atlantis);
+  --color-primary-hover:   var(--cbh-d-light-primary-hover);
+  --color-on-primary:      var(--cbh-d-light-surface); /* 5.5:1 */
+  --color-primary-tint:    var(--cbh-d-light-surface-raised);
+
+  --color-secondary:       transparent;
+  --color-secondary-hover: var(--cbh-d-light-surface-raised);
+  --color-on-secondary:    var(--cbh-phthalo-blue);
+
+  --color-accent:          var(--cbh-phlox);
+  --color-accent-strong:   var(--cbh-verbena);
+  --color-on-accent:       var(--cbh-phthalo-blue);
+  --color-focus-ring:      var(--cbh-d-light-focus); /* 6.2:1 on bg */
+
+  --color-success-text:    var(--cbh-d-light-success-text);
+  --color-success-bg:      var(--cbh-d-light-success-bg);
+  --color-warning-text:    var(--cbh-d-light-warning-text);
+  --color-warning-bg:      var(--cbh-d-light-warning-bg);
+  --color-danger:          var(--cbh-d-light-danger);
+  --color-danger-hover:    var(--cbh-d-light-danger-hover);
+  --color-on-danger:       var(--cbh-d-light-surface);
+  --color-danger-text:     var(--cbh-d-light-danger);
+  --color-danger-bg:       var(--cbh-d-light-danger-bg);
+  --color-info-text:       var(--cbh-phthalo-blue);
+  --color-info-bg:         var(--cbh-d-light-surface-raised);
+
+  --color-overlay:         rgba(14, 21, 94, 0.55);
+  --color-image-scrim:     linear-gradient(to top, rgba(14, 21, 94, 0.55), rgba(14, 21, 94, 0));
+
+  --shadow-sm: 0 1px 2px rgba(14, 21, 94, 0.06);
+  --shadow-md: 0 2px 4px rgba(14, 21, 94, 0.05), 0 8px 24px rgba(14, 21, 94, 0.08);
+  --shadow-lg: 0 4px 8px rgba(14, 21, 94, 0.06), 0 20px 48px rgba(14, 21, 94, 0.12);
+  --shadow-glow: none;
+}
+
+/* ---------- 3b. Semantic tokens: DARK ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:              var(--cbh-phthalo-blue);
+  --color-bg-sunken:       var(--cbh-d-dark-bg-sunken);
+  --color-surface:         var(--cbh-d-dark-surface);
+  --color-surface-raised:  var(--cbh-d-dark-surface-raised);
+  --color-inverse-bg:      var(--cbh-d-light-bg);
+  --color-inverse-text:    var(--cbh-phthalo-blue);
+
+  --color-border:          var(--cbh-d-dark-border);
+  --color-border-strong:   var(--cbh-d-dark-border-strong); /* 3.07:1 on bg */
+  --color-divider:         var(--cbh-d-dark-border);
+
+  --color-text:            var(--cbh-d-dark-text);  /* 14.4:1 on bg */
+  --color-text-muted:      var(--cbh-d-dark-muted); /* 9.8:1 on bg */
+  --color-text-decorative: var(--cbh-d-dark-border-strong);
+  --color-text-link:       var(--cbh-periwinkle);   /* 5.73:1 on bg */
+  --color-text-link-hover: var(--cbh-phlox);
+
+  --color-primary:         var(--cbh-phlox);
+  --color-primary-hover:   var(--cbh-d-dark-primary-hover);
+  --color-on-primary:      var(--cbh-phthalo-blue); /* 8.1:1 */
+  --color-primary-tint:    var(--cbh-d-dark-surface-raised);
+
+  --color-secondary:       transparent;
+  --color-secondary-hover: var(--cbh-d-dark-surface-raised);
+  --color-on-secondary:    var(--cbh-phlox);
+
+  --color-accent:          var(--cbh-verbena);
+  --color-accent-strong:   var(--cbh-phlox);
+  --color-on-accent:       var(--cbh-phthalo-blue);
+  --color-focus-ring:      var(--cbh-phlox);
+
+  --color-success-text:    var(--cbh-d-dark-success-text);
+  --color-success-bg:      var(--cbh-d-dark-success-bg);
+  --color-warning-text:    var(--cbh-d-dark-warning-text);
+  --color-warning-bg:      var(--cbh-d-dark-warning-bg);
+  --color-danger:          var(--cbh-d-dark-danger);
+  --color-danger-hover:    var(--cbh-d-dark-danger-hover);
+  --color-on-danger:       var(--cbh-d-light-surface);
+  --color-danger-text:     var(--cbh-d-dark-danger-text);
+  --color-danger-bg:       var(--cbh-d-dark-danger-bg);
+  --color-info-text:       var(--cbh-d-dark-text);
+  --color-info-bg:         var(--cbh-d-dark-surface-raised);
+
+  --color-overlay:         rgba(8, 12, 61, 0.72);
+  --color-image-scrim:     linear-gradient(to top, rgba(14, 21, 94, 0.55), rgba(14, 21, 94, 0));
+
+  --shadow-sm: 0 1px 2px rgba(8, 12, 61, 0.40);
+  --shadow-md: 0 2px 4px rgba(8, 12, 61, 0.35), 0 10px 28px rgba(8, 12, 61, 0.45);
+  --shadow-lg: 0 4px 8px rgba(8, 12, 61, 0.40), 0 24px 56px rgba(8, 12, 61, 0.55);
+  --shadow-glow: 0 0 24px rgba(121, 151, 230, 0.12);
+}
+
+/* ---------- 4. Non-colour tokens (theme independent) ---------- */
+:root {
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+  --font-ethiopic-fallback: "Noto Sans Ethiopic";
+
+  --fs-xs:   0.75rem;   /* 12 */
+  --fs-sm:   0.875rem;  /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-md:   1.125rem;  /* 18 */
+  --fs-lg:   1.25rem;   /* 20 */
+  --fs-xl:   1.5rem;    /* 24 — display font allowed from here up */
+  --fs-2xl:  2rem;      /* 32 */
+  --fs-3xl:  clamp(2rem, 1.4rem + 2vw, 2.75rem);   /* 32–44 */
+  --fs-4xl:  clamp(2.5rem, 1.6rem + 3.6vw, 4rem);  /* 40–64 hero */
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+  --fw-display: 600;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.5;
+  --lh-loose:  1.7;
+
+  --ls-eyebrow: 0.12em;
+  --ls-display: -0.01em;
+
+  /* Spacing (4 px base) */
+  --space-0: 0;
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --gutter-mobile: 1rem;
+  --gutter-desktop: 1.5rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-narrow: 720px;
+  --header-height: 64px;
+  --sidebar-width: 248px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Elevation order */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* Sizing */
+  --tap-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Image ratios */
+  --ratio-card: 4 / 3;
+  --ratio-cover: 21 / 9;
+  --ratio-cover-mobile: 16 / 9;
+  --ratio-square: 1 / 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  [data-theme="dark"] { --shadow-glow: none; }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="dark"] { --shadow-glow: none; }
+}
+
+/* ---------- 5. Bootstrap 5.3 bridge ---------- */
+:root, [data-theme="light"], [data-theme="dark"] {
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-base);
+  --bs-body-line-height: var(--lh-normal);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius-md);
+  --bs-link-color: var(--color-text-link);
+  --bs-link-hover-color: var(--color-text-link-hover);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-heading-color: var(--color-text);
+  --bs-primary: var(--color-primary);
+  --bs-danger: var(--color-danger);
+  --bs-focus-ring-color: var(--color-focus-ring);
+}

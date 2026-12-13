@@ -1,0 +1,14 @@
+flowchart TD
+  s([Student opens business]) --> has{Already reviewed?}
+  has -- No --> create[Submit rating and comment]
+  has -- Yes --> edit[Edit existing review]
+  create --> recalc[Recalculate average rating]
+  edit --> recalc
+  recalc --> shown[Review visible publicly]
+  shown --> rep{Another student reports?}
+  rep -- Yes --> open[Report: open]
+  open --> adm[Admin reviews report]
+  adm --> d{Decision}
+  d -- Dismiss --> dis[Report dismissed - review stays]
+  d -- Uphold --> hid[Review hidden - report upheld]
+  hid --> recalc2[Recalculate average rating]

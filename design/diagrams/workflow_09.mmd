@@ -1,0 +1,12 @@
+flowchart TD
+  a([Visitor]) --> b{Has account?}
+  b -- No --> r[Register choosing Student or Owner] --> sess
+  b -- Yes --> l[Login] --> c{Credentials valid?}
+  c -- No --> e[Generic error] --> l
+  c -- Yes --> d{Account active?}
+  d -- No --> x[Account deactivated message] --> l
+  d -- Yes --> sess[Session started]
+  sess --> role{Role}
+  role -- Student --> m[Marketplace]
+  role -- Owner --> o[Owner Dashboard]
+  role -- Admin --> ad[Admin Dashboard]
