@@ -1,8 +1,8 @@
 # 19. UI/UX Design System
 
-> **Updated (2026-12-13):** Visual identity updated to **"Jellyfish"**, replacing the earlier cream-and-gold palette. Machine-readable tokens: `design/design_system/tokens.css` (authoritative) and `tokens.json` (mirror).
+> **Updated (2026-12-13):** Visual identity updated to **"Burgundy & Nantucket Breeze"**. Machine-readable tokens: `design/design_system/tokens.css` (authoritative) and `tokens.json` (mirror).
 
-**Status: OFFICIALLY APPROVED ("Jellyfish").** Everything outside §2 (typography, spacing, components, accessibility rules, the Bootstrap 5 bridge, the `data-theme` switch) is unchanged.
+**Status: OFFICIALLY APPROVED ("Burgundy & Nantucket Breeze").** Everything outside §2 (typography, spacing, components, accessibility rules, the Bootstrap 5 bridge, the `data-theme` switch) is unchanged.
 
 ## 1. Design intent
 
@@ -22,17 +22,18 @@ A premium, curated campus marketplace: sophisticated, warm, modern, distinctive,
 
 ## 2. Colour
 
-### 2.1 Approved palette ("Jellyfish", verbatim)
+### 2.1 Approved palette ("Burgundy & Nantucket Breeze")
 
 | Name | Hex | Token | Role in the product |
 |---|---|---|---|
-| Phlox | `#CAA9F3` | `--cbh-phlox` | Dark-mode primary and accent; soft highlights; light-mode chips and tags |
-| Verbena | `#B37AD4` | `--cbh-verbena` | Secondary accent; category chips; illustrations; gradients |
-| Periwinkle | `#7997E6` | `--cbh-periwinkle` | Links in dark mode; info highlights; gradients |
-| Atlantis | `#206ABC` | `--cbh-atlantis` | Light-mode primary (buttons, links); focus of attention |
-| Phthalo Blue | `#0E155E` | `--cbh-phthalo-blue` | Dark-mode background; light-mode text and headings |
+| Burgundy | `#6D1417` | `--cbh-burgundy` | Light-mode primary buttons, links, focus ring |
+| Dark Oxblood | `#4B0C0F` | `--cbh-burgundy-dark` | Light-mode hover, inverse CTA band |
+| Oxblood Night | `#160708` | `--cbh-oxblood-night` | Dark-mode background; text on Breeze Mist |
+| Nantucket Breeze | `#798D9F` | `--cbh-nantucket-breeze` | Cool slate-blue accent, chips, borders |
+| Breeze Mist | `#AFC1D1` | `--cbh-breeze-mist` | Dark-mode primary buttons, links, focus ring |
+| Pearl Ivory | `#F6F4F6` | `--cbh-pearl-ivory` | Light-mode background |
 
-**Signature gradient (hero banners, empty states, and 404 page only):** `linear-gradient(135deg, #CAA9F3 0%, #B37AD4 30%, #7997E6 60%, #206ABC 100%)` (`--cbh-gradient-signature`). Text on it must be Phthalo Blue `#0E155E` on the first three stops; do not place white text across the whole gradient.
+**Signature gradient (hero banners, empty states, and 404 page only):** `linear-gradient(135deg, #D9E2EA 0%, #AFC1D1 45%, #8FA3B5 100%)` (`--cbh-gradient-signature`). Text on it uses Deep Oxblood `#1F0B0D`.
 
 ### 2.2 Derived tones (extensions)
 
