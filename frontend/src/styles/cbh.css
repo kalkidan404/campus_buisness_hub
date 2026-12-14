@@ -22,6 +22,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+a {
+  color: var(--color-text-link);
+}
+
+a:hover {
+  color: var(--color-text-link-hover);
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -165,9 +173,8 @@ body {
   top: 0;
   z-index: var(--z-sticky);
   height: var(--header-height);
-  background-color: var(--color-chrome-bg);
-  color: var(--color-chrome-text);
-  border-bottom: var(--border-width) solid var(--color-chrome-border);
+  background-color: var(--color-bg);
+  border-bottom: var(--border-width) solid var(--color-border);
   display: flex;
   align-items: center;
 }
@@ -176,18 +183,17 @@ body {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  color: var(--color-chrome-text);
+  color: var(--color-text);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .cbh-wordmark:hover {
-  color: var(--color-chrome-text);
+  color: var(--color-text);
 }
 
 .cbh-nav-link {
-  color: var(--color-chrome-text);
-  opacity: 0.85;
+  color: var(--color-text-muted);
   text-decoration: none;
   font-weight: var(--fw-medium);
   font-size: var(--fs-sm);
@@ -196,49 +202,20 @@ body {
   min-height: var(--tap-min);
   display: inline-flex;
   align-items: center;
-  transition: opacity var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
 
 .cbh-nav-link:hover,
 .cbh-nav-link.active {
-  color: var(--color-chrome-text);
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.14);
-}
-
-.cbh-header .cbh-icon-btn,
-.cbh-header .cbh-btn-ghost {
-  color: var(--color-chrome-text);
-}
-
-.cbh-header .cbh-icon-btn:hover,
-.cbh-header .cbh-btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: var(--color-chrome-text);
-}
-
-.cbh-header .cbh-btn-primary {
-  background-color: var(--cbh-breeze-light);
-  color: var(--cbh-oxblood-text);
-}
-
-.cbh-header .cbh-btn-primary:hover {
-  background-color: var(--cbh-breeze-mist);
-  color: var(--cbh-oxblood-text);
+  color: var(--color-text);
+  background-color: var(--color-bg-sunken);
 }
 
 .cbh-footer {
-  border-top: var(--border-width) solid var(--color-chrome-border);
-  background-color: var(--color-chrome-bg);
-  color: var(--color-chrome-text);
+  border-top: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg);
   padding-block: var(--space-6);
   margin-top: var(--space-8);
-}
-
-.cbh-footer .cbh-muted,
-.cbh-footer a {
-  color: var(--color-chrome-text);
-  opacity: 0.9;
 }
 
 /* Owner / Admin Workspace Nav (C-18) */
@@ -397,7 +374,7 @@ body {
 .cbh-btn-secondary {
   background-color: var(--color-secondary);
   color: var(--color-on-secondary);
-  border-color: var(--color-on-secondary);
+  border-color: var(--color-border-strong);
 }
 
 .cbh-btn-secondary:hover:not(:disabled) {
@@ -530,9 +507,9 @@ body {
 }
 
 .cbh-chip[aria-pressed='true'] {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: var(--color-accent-strong);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 .cbh-category-tile {
@@ -561,7 +538,6 @@ body {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
-  box-shadow: var(--shadow-glow);
 }
 
 .cbh-card {
@@ -570,7 +546,6 @@ body {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-glow);
   transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
 }
 
@@ -875,38 +850,6 @@ body {
 
 .cbh-stat-tile-emphasized {
   border-top: 3px solid var(--color-primary);
-}
-
-/* Signature Gradient (hero banners, empty states, 404 only) */
-.cbh-hero-banner {
-  background: var(--cbh-gradient-signature);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  color: var(--cbh-pearl-ivory);
-}
-
-@media (min-width: 768px) {
-  .cbh-hero-banner {
-    padding: var(--space-7);
-  }
-}
-
-.cbh-hero-banner .cbh-hero-title,
-.cbh-hero-banner .cbh-eyebrow,
-.cbh-hero-banner .cbh-hero-sub {
-  color: var(--cbh-pearl-ivory);
-}
-
-.cbh-empty-orb {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--cbh-gradient-signature);
-  color: var(--cbh-pearl-ivory);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--space-3);
 }
 
 /* Inverse CTA Band */

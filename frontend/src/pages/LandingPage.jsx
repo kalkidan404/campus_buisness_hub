@@ -55,22 +55,20 @@ export function LandingPage() {
     <div>
       <section className="cbh-section">
         <div className="cbh-container">
-          <div className="cbh-hero-banner">
-            <div className="cbh-eyebrow mb-2">AAU 4 Kilo</div>
-            <h1 className="cbh-hero-title mb-3 cbh-measure">
-              Every student business on campus, in one place.
-            </h1>
-            <p className="cbh-hero-sub mb-4 cbh-measure" style={{ fontSize: 'var(--fs-md)' }}>
-              Discover food, tutoring, design, tailoring, and everyday services run by Addis Ababa University students around 4 Kilo.
-            </p>
-            <div className="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3" style={{ maxWidth: 680 }}>
-              <div className="flex-grow-1">
-                <SearchField value={query} onChange={setQuery} onSubmit={handleSearch} large />
-              </div>
-              <Link to="/businesses" className="cbh-btn cbh-btn-primary cbh-btn-lg">
-                Browse businesses
-              </Link>
+          <div className="cbh-eyebrow mb-2">AAU 4 Kilo</div>
+          <h1 className="cbh-hero-title mb-3 cbh-measure">
+            Every student business on campus, in one place.
+          </h1>
+          <p className="cbh-muted mb-4 cbh-measure" style={{ fontSize: 'var(--fs-md)' }}>
+            Discover food, tutoring, design, tailoring, and everyday services run by Addis Ababa University students around 4 Kilo.
+          </p>
+          <div className="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3" style={{ maxWidth: 680 }}>
+            <div className="flex-grow-1">
+              <SearchField value={query} onChange={setQuery} onSubmit={handleSearch} large />
             </div>
+            <Link to="/businesses" className="cbh-btn cbh-btn-secondary cbh-btn-lg">
+              Browse all
+            </Link>
           </div>
         </div>
       </section>

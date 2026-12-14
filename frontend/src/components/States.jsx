@@ -3,9 +3,7 @@ import { Button } from './Primitives';
 export function EmptyState({ icon = 'bi-inbox', title, message, action }) {
   return (
     <div className="cbh-surface text-center py-5 px-3">
-      <div className="cbh-empty-orb">
-        <i className={`bi ${icon}`} style={{ fontSize: 34 }} aria-hidden="true" />
-      </div>
+      <i className={`bi ${icon} cbh-muted d-block mb-3`} style={{ fontSize: 44 }} aria-hidden="true" />
       <h3 className="cbh-h3 mb-2">{title}</h3>
       {message && <p className="cbh-muted mb-4 mx-auto cbh-measure">{message}</p>}
       {action}

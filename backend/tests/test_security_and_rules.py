@@ -245,3 +245,55 @@ def test_booking_dt01_inc005_and_review_moderation_lifecycle(client, app):
     assert api_delete(admin_client, f"/api/v1/admin/categories/{cat_id}").status_code == 409
     new_cat = api_post(admin_client, "/api/v1/admin/categories", {"name": "Temp Cat", "sort_order": 9}).get_json()
     assert api_delete(admin_client, f"/api/v1/admin/categories/{new_cat['id']}").status_code == 204
+
+
+def test_security_headers_oversized_upload_and_rate_limit(client, app):
+    # Security headers
+    health = client.get("/api/v1/health")
+    assert health.headers.get("X-Content-Type-Options") == "nosniff"
+    assert health.headers.get("X-Frame-Options") == "DENY"
+    assert "default-src 'self'" in (health.headers.get("Content-Security-Policy") or "")
+
+    # Oversized upload (> 5 MB) -> 413 FILE_TOO_LARGE
+    _register(client, "Big Upload Owner", "bigup@aau.edu.et", "owner")
+    with app.app_context():
+        cat_id = Category.query.first().id
+
+    big_bytes = BytesIO(b"\x89PNG\r\n\x1a\n" + b"0" * (5 * 1024 * 1024 + 64))
+    r = api_post(
+        client,
+        "/api/v1/owner/business",
+        data={
+            "name": "Big Biz",
+            "category_id": str(cat_id),
+            "description": "Valid description with at least twenty characters.",
+            "location_description": "4 Kilo Gate",
+            "contact_phone": "+251911223344",
+            "logo": (big_bytes, "big.png"),
+        },
+        content_type="multipart/form-data",
+    )
+    assert r.status_code == 413
+    assert r.get_json()["error"]["code"] == "FILE_TOO_LARGE"
+
+    # Rate limit on /auth/register (5/min/IP)
+    from app.extensions import limiter
+
+    limiter.enabled = True
+    try:
+        rl_client = app.test_client()
+        for i in range(6):
+            resp = api_post(
+                rl_client,
+                "/api/v1/auth/register",
+                {
+                    "full_name": f"Rate User {i}",
+                    "email": f"rl_{i}@aau.edu.et",
+                    "password": "Password1",
+                    "role": "student",
+                },
+            )
+        assert resp.status_code == 429
+        assert resp.get_json()["error"]["code"] == "RATE_LIMITED"
+    finally:
+        limiter.enabled = False

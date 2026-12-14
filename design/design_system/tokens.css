@@ -1,10 +1,11 @@
 /* =====================================================================
    Campus Business Hub — Design Tokens (single source of truth)
-   Visual identity: Burgundy & Nantucket Breeze (updated 2026-12-13)
+   Visual identity: Minimalist Earthy Boutique (light) +
+                    High-Contrast Quiet Luxury (dark)  — OFFICIALLY APPROVED.
 
    Layers:
-     1. Palette primitives  — Burgundy & Nantucket Breeze moodboard.
-     2. Derived primitives  — neutral and status extensions.
+     1. Palette primitives  — the ten approved colours (do not change).
+     2. Derived primitives  — tints computed from approved colours (documented).
      3. Semantic tokens     — what components use. Components NEVER use hex.
      4. Non-colour tokens   — type, space, radius, shadow, motion, z-index.
      5. Bootstrap bridge    — maps tokens onto Bootstrap 5.3 CSS variables.
@@ -16,170 +17,148 @@
 
 /* ---------- 1. Approved palette primitives ---------- */
 :root {
-  --cbh-burgundy:         #6D1417;
-  --cbh-burgundy-dark:    #4B0C0F;
-  --cbh-oxblood-night:    #24080B;
-  --cbh-oxblood-text:     #1F0B0D;
-  --cbh-nantucket-breeze: #798D9F;
-  --cbh-breeze-mist:      #D7E0E8;
-  --cbh-breeze-light:     #AFC1D1;
-  --cbh-pearl-ivory:      #FFFFFF;
+  /* Light — Minimalist Boutique */
+  --cbh-warm-alabaster: #EFE6D8;
+  --cbh-oatmeal-sand:   #D2C2AE;
+  --cbh-warm-taupe:     #8E7F6E;
+  --cbh-muted-olive:    #555843;
+  --cbh-deep-espresso:  #2C221E;
 
-  --cbh-gradient-signature: linear-gradient(135deg, #6D1417 0%, #4B0C0F 55%, #5F7489 100%);
+  /* Dark — High-Contrast Luxury */
+  --cbh-obsidian:       #14110F;
+  --cbh-dark-umber:     #4A3525;
+  --cbh-champagne-gold: #E6C280;
+  --cbh-warm-ivory:     #E5D9C5;
+  --cbh-velvet-crimson: #9E2A2B;
 
-  /* ---------- 2. Derived primitives (extensions) ---------- */
-  --cbh-d-light-bg:             #D7E0E8;
-  --cbh-d-light-bg-sunken:      #C3D0DC;
-  --cbh-d-light-surface:        #FFFFFF;
-  --cbh-d-light-surface-raised: #EFE6E8;
-  --cbh-d-light-border:         #B3C1CF;
-  --cbh-d-light-border-strong:  #5D6F82;
-  --cbh-d-light-muted:          #4B3E44;
-  --cbh-d-light-accent-pill:    #C4D2DF;
-  --cbh-d-light-danger:         #A32030;
-  --cbh-d-light-danger-hover:   #821825;
-  --cbh-d-light-danger-bg:      #F9DDE0;
-  --cbh-d-light-success-text:   #1B6B47;
-  --cbh-d-light-success-bg:     #E1F2EA;
-  --cbh-d-light-warning-text:   #7A4A00;
-  --cbh-d-light-warning-bg:     #FBE9C6;
+  /* ---------- 2. Derived primitives (mixes of approved colours) ---------- */
+  --cbh-d-alabaster-raised:  #F8F4ED; /* alabaster 45% + white 55%          */
+  --cbh-d-alabaster-sunken:  #E5D9C9; /* alabaster 65% + oatmeal 35%        */
+  --cbh-d-espresso-muted:    #5D534C; /* espresso 25% + alabaster 75%       */
+  --cbh-d-olive-hover:       #4B4A3A; /* olive 75% + espresso 25%           */
+  --cbh-d-olive-tint:        #D8D1C2; /* alabaster 85% + olive 15%          */
+  --cbh-d-crimson-tint-l:    #E5CFC3; /* alabaster 88% + crimson 12%        */
+  --cbh-d-warning-l:         #8A5A12; /* extension: warning text (light)    */
 
-  --cbh-d-dark-bg-sunken:       #170406;
-  --cbh-d-dark-surface:         #361015;
-  --cbh-d-dark-surface-raised:  #4A181F;
-  --cbh-d-dark-border:          #5A232B;
-  --cbh-d-dark-border-strong:   #8EA1B3;
-  --cbh-d-dark-text:            #F5F0F2;
-  --cbh-d-dark-muted:           #D3C7CC;
-  --cbh-d-dark-primary-hover:   #C7D5E2;
-  --cbh-d-dark-link-hover:      #D2DEE8;
-  --cbh-d-dark-danger:          #C0364A;
-  --cbh-d-dark-danger-hover:    #D4485C;
-  --cbh-d-dark-danger-text:     #FF9AA5;
-  --cbh-d-dark-danger-bg:       #3A1218;
-  --cbh-d-dark-success-text:    #8FE0B5;
-  --cbh-d-dark-success-bg:      #0F3A2F;
-  --cbh-d-dark-warning-text:    #F5D27A;
-  --cbh-d-dark-warning-bg:      #3D2B18;
+  --cbh-d-obsidian-sunken:   #0D0B0A; /* obsidian 65% + black 35%           */
+  --cbh-d-umber-surface:     #241C16; /* obsidian 70% + umber 30%           */
+  --cbh-d-umber-raised:      #32251B; /* obsidian 45% + umber 55%           */
+  --cbh-d-ivory-muted:       #9C9385; /* ivory 65% + obsidian 35%           */
+  --cbh-d-gold-hover:        #EACB93; /* gold 85% + white 15%               */
+  --cbh-d-umber-gold-border: #886D49; /* umber 60% + gold 40%               */
+  --cbh-d-crimson-text-d:    #C28278; /* crimson 50% + ivory 50%            */
+  --cbh-d-crimson-tint-d:    #361716; /* obsidian 75% + crimson 25%         */
 }
 
-/* ---------- 3. Semantic tokens: LIGHT (Nantucket Breeze pages + Burgundy chrome/accents) ---------- */
+/* ---------- 3. Semantic tokens: LIGHT (default) ---------- */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-bg:              var(--cbh-d-light-bg);
-  --color-bg-sunken:       var(--cbh-d-light-bg-sunken);
-  --color-surface:         var(--cbh-d-light-surface);
-  --color-surface-raised:  var(--cbh-d-light-surface-raised);
-  --color-chrome-bg:       var(--cbh-burgundy);
-  --color-chrome-text:     var(--cbh-pearl-ivory);
-  --color-chrome-border:   var(--cbh-burgundy-dark);
-  --color-inverse-bg:      var(--cbh-burgundy-dark);
-  --color-inverse-text:    var(--cbh-pearl-ivory);
+  --color-bg:              var(--cbh-warm-alabaster);
+  --color-bg-sunken:       var(--cbh-d-alabaster-sunken);
+  --color-surface:         var(--cbh-d-alabaster-raised);
+  --color-surface-raised:  var(--cbh-d-alabaster-raised);
+  --color-inverse-bg:      var(--cbh-deep-espresso);
+  --color-inverse-text:    var(--cbh-warm-alabaster);
 
-  --color-border:          var(--cbh-d-light-border);
-  --color-border-strong:   var(--cbh-d-light-border-strong);
-  --color-divider:         var(--cbh-d-light-border);
+  --color-border:          var(--cbh-oatmeal-sand);
+  --color-border-strong:   var(--cbh-warm-taupe);   /* UI boundaries (3.1:1) */
+  --color-divider:         var(--cbh-oatmeal-sand);
 
-  --color-text:            var(--cbh-oxblood-text);
-  --color-text-muted:      var(--cbh-d-light-muted);
-  --color-text-decorative: var(--cbh-d-light-border-strong);
-  --color-text-link:       var(--cbh-burgundy);
-  --color-text-link-hover: var(--cbh-burgundy-dark);
+  --color-text:            var(--cbh-deep-espresso); /* 12.5:1 on bg */
+  --color-text-muted:      var(--cbh-d-espresso-muted); /* 6.0:1 on bg */
+  --color-text-decorative: var(--cbh-warm-taupe);    /* NOT for body text (3.1:1) */
+  --color-text-link:       var(--cbh-muted-olive);   /* 5.9:1 on bg */
+  --color-text-link-hover: var(--cbh-deep-espresso);
 
-  --color-primary:         var(--cbh-burgundy);
-  --color-primary-hover:   var(--cbh-burgundy-dark);
-  --color-on-primary:      var(--cbh-pearl-ivory);
-  --color-primary-tint:    var(--cbh-d-light-surface-raised);
+  --color-primary:         var(--cbh-muted-olive);
+  --color-primary-hover:   var(--cbh-d-olive-hover);
+  --color-on-primary:      var(--cbh-warm-alabaster); /* 5.9:1 */
+  --color-primary-tint:    var(--cbh-d-olive-tint);
 
-  --color-secondary:       transparent;
-  --color-secondary-hover: var(--cbh-d-light-surface-raised);
-  --color-on-secondary:    var(--cbh-oxblood-text);
+  --color-secondary:       var(--cbh-deep-espresso);
+  --color-secondary-hover: #433730;
+  --color-on-secondary:    var(--cbh-warm-alabaster);
 
-  --color-accent:          var(--cbh-d-light-accent-pill);
-  --color-accent-strong:   var(--cbh-nantucket-breeze);
-  --color-on-accent:       var(--cbh-oxblood-text);
-  --color-focus-ring:      var(--cbh-burgundy);
+  --color-accent:          var(--cbh-muted-olive);   /* stars, highlights */
+  --color-accent-strong:   var(--cbh-muted-olive);
+  --color-on-accent:       var(--cbh-warm-alabaster);
+  --color-focus-ring:      var(--cbh-deep-espresso);
 
-  --color-success-text:    var(--cbh-d-light-success-text);
-  --color-success-bg:      var(--cbh-d-light-success-bg);
-  --color-warning-text:    var(--cbh-d-light-warning-text);
-  --color-warning-bg:      var(--cbh-d-light-warning-bg);
-  --color-danger:          var(--cbh-d-light-danger);
-  --color-danger-hover:    var(--cbh-d-light-danger-hover);
-  --color-on-danger:       var(--cbh-pearl-ivory);
-  --color-danger-text:     var(--cbh-d-light-danger);
-  --color-danger-bg:       var(--cbh-d-light-danger-bg);
-  --color-info-text:       var(--cbh-oxblood-text);
-  --color-info-bg:         var(--cbh-d-light-surface-raised);
+  --color-success-text:    var(--cbh-muted-olive);
+  --color-success-bg:      var(--cbh-d-olive-tint);
+  --color-warning-text:    var(--cbh-d-warning-l);
+  --color-warning-bg:      #E8D8B8;
+  --color-danger:          var(--cbh-velvet-crimson); /* 6.0:1 on bg */
+  --color-danger-hover:    #822828; /* crimson 75% + espresso 25% */
+  --color-on-danger:       var(--cbh-warm-alabaster);
+  --color-danger-text:     var(--cbh-velvet-crimson);
+  --color-danger-bg:       var(--cbh-d-crimson-tint-l);
+  --color-info-text:       var(--cbh-deep-espresso);
+  --color-info-bg:         var(--cbh-d-alabaster-sunken);
 
-  --color-overlay:         rgba(31, 11, 13, 0.55);
-  --color-image-scrim:     linear-gradient(to top, rgba(31, 11, 13, 0.58), rgba(31, 11, 13, 0));
+  --color-overlay:         rgba(44, 34, 30, 0.55);
+  --color-image-scrim:     linear-gradient(to top, rgba(44,34,30,.55), rgba(44,34,30,0));
 
-  --shadow-sm: 0 1px 2px rgba(31, 11, 13, 0.08);
-  --shadow-md: 0 2px 4px rgba(31, 11, 13, 0.07), 0 8px 24px rgba(31, 11, 13, 0.12);
-  --shadow-lg: 0 4px 8px rgba(31, 11, 13, 0.08), 0 20px 48px rgba(31, 11, 13, 0.16);
-  --shadow-glow: none;
+  --shadow-sm: 0 1px 2px rgba(44, 34, 30, 0.06);
+  --shadow-md: 0 2px 4px rgba(44, 34, 30, 0.05), 0 8px 24px rgba(44, 34, 30, 0.08);
+  --shadow-lg: 0 4px 8px rgba(44, 34, 30, 0.06), 0 20px 48px rgba(44, 34, 30, 0.12);
 }
 
-/* ---------- 3b. Semantic tokens: DARK (Deep Burgundy pages + Nantucket Breeze accents) ---------- */
+/* ---------- 3b. Semantic tokens: DARK ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:              var(--cbh-oxblood-night);
-  --color-bg-sunken:       var(--cbh-d-dark-bg-sunken);
-  --color-surface:         var(--cbh-d-dark-surface);
-  --color-surface-raised:  var(--cbh-d-dark-surface-raised);
-  --color-chrome-bg:       var(--cbh-d-dark-bg-sunken);
-  --color-chrome-text:     var(--cbh-d-dark-text);
-  --color-chrome-border:   var(--cbh-d-dark-border);
-  --color-inverse-bg:      var(--cbh-breeze-mist);
-  --color-inverse-text:    var(--cbh-oxblood-text);
+  --color-bg:              var(--cbh-obsidian);
+  --color-bg-sunken:       var(--cbh-d-obsidian-sunken);
+  --color-surface:         var(--cbh-d-umber-surface);
+  --color-surface-raised:  var(--cbh-d-umber-raised);
+  --color-inverse-bg:      var(--cbh-warm-ivory);
+  --color-inverse-text:    var(--cbh-obsidian);
 
-  --color-border:          var(--cbh-d-dark-border);
-  --color-border-strong:   var(--cbh-d-dark-border-strong);
-  --color-divider:         var(--cbh-d-dark-border);
+  --color-border:          var(--cbh-dark-umber);
+  --color-border-strong:   var(--cbh-d-umber-gold-border); /* 3.9:1 on bg */
+  --color-divider:         var(--cbh-dark-umber);
 
-  --color-text:            var(--cbh-d-dark-text);
-  --color-text-muted:      var(--cbh-d-dark-muted);
-  --color-text-decorative: var(--cbh-d-dark-border-strong);
-  --color-text-link:       var(--cbh-breeze-light);
-  --color-text-link-hover: var(--cbh-d-dark-link-hover);
+  --color-text:            var(--cbh-warm-ivory);     /* 13.5:1 on bg */
+  --color-text-muted:      var(--cbh-d-ivory-muted);  /* 6.2:1 on bg, 5.5:1 on surface */
+  --color-text-decorative: var(--cbh-dark-umber);
+  --color-text-link:       var(--cbh-champagne-gold); /* 11.1:1 */
+  --color-text-link-hover: var(--cbh-d-gold-hover);
 
-  --color-primary:         var(--cbh-breeze-light);
-  --color-primary-hover:   var(--cbh-d-dark-primary-hover);
-  --color-on-primary:      var(--cbh-d-dark-bg-sunken);
-  --color-primary-tint:    var(--cbh-d-dark-surface-raised);
+  --color-primary:         var(--cbh-champagne-gold);
+  --color-primary-hover:   var(--cbh-d-gold-hover);
+  --color-on-primary:      var(--cbh-obsidian);       /* 11.1:1 */
+  --color-primary-tint:    var(--cbh-dark-umber);
 
-  --color-secondary:       transparent;
-  --color-secondary-hover: var(--cbh-d-dark-surface-raised);
-  --color-on-secondary:    var(--cbh-breeze-light);
+  --color-secondary:       transparent;               /* outline style */
+  --color-secondary-hover: var(--cbh-d-umber-raised);
+  --color-on-secondary:    var(--cbh-warm-ivory);
 
-  --color-accent:          var(--cbh-nantucket-breeze);
-  --color-accent-strong:   var(--cbh-breeze-light);
-  --color-on-accent:       var(--cbh-d-dark-bg-sunken);
-  --color-focus-ring:      var(--cbh-breeze-light);
+  --color-accent:          var(--cbh-champagne-gold);
+  --color-accent-strong:   var(--cbh-champagne-gold);
+  --color-on-accent:       var(--cbh-obsidian);
+  --color-focus-ring:      var(--cbh-champagne-gold);
 
-  --color-success-text:    var(--cbh-d-dark-success-text);
-  --color-success-bg:      var(--cbh-d-dark-success-bg);
-  --color-warning-text:    var(--cbh-d-dark-warning-text);
-  --color-warning-bg:      var(--cbh-d-dark-warning-bg);
-  --color-danger:          var(--cbh-d-dark-danger);
-  --color-danger-hover:    var(--cbh-d-dark-danger-hover);
-  --color-on-danger:       var(--cbh-pearl-ivory);
-  --color-danger-text:     var(--cbh-d-dark-danger-text);
-  --color-danger-bg:       var(--cbh-d-dark-danger-bg);
-  --color-info-text:       var(--cbh-d-dark-text);
-  --color-info-bg:         var(--cbh-d-dark-surface-raised);
+  --color-success-text:    var(--cbh-warm-ivory);
+  --color-success-bg:      var(--cbh-dark-umber);
+  --color-warning-text:    var(--cbh-champagne-gold);
+  --color-warning-bg:      var(--cbh-d-umber-raised);
+  --color-danger:          var(--cbh-velvet-crimson); /* FILL only, with ivory text (5.3:1) */
+  --color-danger-hover:    #B03234;
+  --color-on-danger:       var(--cbh-warm-ivory);
+  --color-danger-text:     var(--cbh-d-crimson-text-d); /* 6.0:1 on bg */
+  --color-danger-bg:       var(--cbh-d-crimson-tint-d);
+  --color-info-text:       var(--cbh-warm-ivory);
+  --color-info-bg:         var(--cbh-d-umber-surface);
 
-  --color-overlay:         rgba(14, 4, 5, 0.72);
-  --color-image-scrim:     linear-gradient(to top, rgba(23, 4, 6, 0.65), rgba(23, 4, 6, 0));
+  --color-overlay:         rgba(0, 0, 0, 0.65);
+  --color-image-scrim:     linear-gradient(to top, rgba(13,11,10,.75), rgba(13,11,10,0));
 
-  --shadow-sm: 0 1px 2px rgba(14, 4, 5, 0.40);
-  --shadow-md: 0 2px 4px rgba(14, 4, 5, 0.35), 0 10px 28px rgba(14, 4, 5, 0.45);
-  --shadow-lg: 0 4px 8px rgba(14, 4, 5, 0.40), 0 24px 56px rgba(14, 4, 5, 0.55);
-  --shadow-glow: 0 0 24px rgba(175, 193, 209, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.40), 0 24px 56px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- 4. Non-colour tokens (theme independent) ---------- */
@@ -271,11 +250,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
-  [data-theme="dark"] { --shadow-glow: none; }
-}
-
-@media (prefers-contrast: more) {
-  [data-theme="dark"] { --shadow-glow: none; }
 }
 
 /* ---------- 5. Bootstrap 5.3 bridge ---------- */

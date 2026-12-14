@@ -128,7 +128,12 @@ def create_business(owner_id: int, form_data: dict, logo_file=None, cover_file=N
     validated = _validate_business_fields(form_data, existing=None)
 
     logo_path = process_and_save_image(logo_file, "logos") if logo_file and logo_file.filename else None
-    cover_path = process_and_save_image(cover_file, "covers") if cover_file and cover_file.filename else None
+    try:
+        cover_path = process_and_save_image(cover_file, "covers") if cover_file and cover_file.filename else None
+    except Exception:
+        if logo_path:
+            delete_image_variants(logo_path)
+        raise
 
     biz = Business(
         owner_id=owner_id,

@@ -1,8 +1,8 @@
 # 19. UI/UX Design System
 
-> **Updated (2026-12-13):** Visual identity updated to **"Burgundy & Nantucket Breeze"**. Machine-readable tokens: `design/design_system/tokens.css` (authoritative) and `tokens.json` (mirror).
+> **Audit note (2026-12-08):** two derived status tones fall slightly below the 4.5:1 text-contrast target (see §2.3 and §2.5). The approved palettes are unaffected. The decision is recorded as INC-013 in `docs/10_Implementation_Handoff/audit/03_pending_decisions.md`.
 
-**Status: OFFICIALLY APPROVED ("Burgundy & Nantucket Breeze").** Everything outside §2 (typography, spacing, components, accessibility rules, the Bootstrap 5 bridge, the `data-theme` switch) is unchanged.
+**Status: OFFICIALLY APPROVED.** The visual identity (Minimalist Earthy Boutique + High-Contrast Quiet Luxury) and both ten-colour palettes are fixed decisions. Do not replace, postpone or re-interpret them. Machine-readable tokens: `design/design_system/tokens.css` (authoritative) and `tokens.json` (mirror).
 
 ## 1. Design intent
 
@@ -22,80 +22,91 @@ A premium, curated campus marketplace: sophisticated, warm, modern, distinctive,
 
 ## 2. Colour
 
-### 2.1 Approved palette ("Burgundy & Nantucket Breeze")
+### 2.1 Approved palettes (verbatim)
 
-| Name | Hex | Token | Role in the product |
-|---|---|---|---|
-| Burgundy | `#6D1417` | `--cbh-burgundy` | Light-mode primary buttons, links, focus ring |
-| Dark Oxblood | `#4B0C0F` | `--cbh-burgundy-dark` | Light-mode hover, inverse CTA band |
-| Oxblood Night | `#160708` | `--cbh-oxblood-night` | Dark-mode background; text on Breeze Mist |
-| Nantucket Breeze | `#798D9F` | `--cbh-nantucket-breeze` | Cool slate-blue accent, chips, borders |
-| Breeze Mist | `#AFC1D1` | `--cbh-breeze-mist` | Dark-mode primary buttons, links, focus ring |
-| Pearl Ivory | `#F6F4F6` | `--cbh-pearl-ivory` | Light-mode background |
+| Light: Minimalist Boutique | Hex | Token |
+|---|---|---|
+| Warm Alabaster | `#EFE6D8` | `--cbh-warm-alabaster` |
+| Oatmeal / Sand | `#D2C2AE` | `--cbh-oatmeal-sand` |
+| Warm Taupe | `#8E7F6E` | `--cbh-warm-taupe` |
+| Muted Olive | `#555843` | `--cbh-muted-olive` |
+| Deep Espresso | `#2C221E` | `--cbh-deep-espresso` |
 
-**Signature gradient (hero banners, empty states, and 404 page only):** `linear-gradient(135deg, #D9E2EA 0%, #AFC1D1 45%, #8FA3B5 100%)` (`--cbh-gradient-signature`). Text on it uses Deep Oxblood `#1F0B0D`.
+| Dark: High-Contrast Luxury | Hex | Token |
+|---|---|---|
+| Obsidian | `#14110F` | `--cbh-obsidian` |
+| Dark Umber | `#4A3525` | `--cbh-dark-umber` |
+| Champagne Gold | `#E6C280` | `--cbh-champagne-gold` |
+| Warm Ivory | `#E5D9C5` | `--cbh-warm-ivory` |
+| Velvet Crimson | `#9E2A2B` | `--cbh-velvet-crimson` |
 
-### 2.2 Derived tones (extensions)
+### 2.2 Role of each approved colour
 
-The approved five contain no neutrals and no status colours, so neutral surfaces, borders, and status hues tuned to the same temperature are defined in `tokens.css` §2. Do not use them as brand colours.
+| Colour | Light-mode role | Dark-mode role |
+|---|---|---|
+| Alabaster | Page background; text on primary/danger fills | n/a |
+| Oatmeal | Borders, dividers, image placeholders | n/a |
+| Taupe | Strong UI borders (inputs, outlined buttons); decorative only | n/a |
+| Olive | Primary buttons, links, active nav, rating star, success | n/a |
+| Espresso | Body text, headings, secondary (dark) buttons, inverse surfaces | n/a |
+| Obsidian | n/a | Page background; text on gold |
+| Umber | n/a | Borders, dividers, selected/tint backgrounds |
+| Champagne Gold | n/a | Primary buttons, links, rating star, focus ring (restrained) |
+| Ivory | n/a | Body text, headings |
+| Crimson | Error/destructive text and fills | Destructive fills with ivory text only |
+
+### 2.3 Derived tones
+
+A few surfaces and states (raised card, sunken field, hover, muted text, tints) are mixes of approved colours. They are listed in `tokens.css` §2 with their mix recipe. They are tone adjustments, not new hues. Four tones are **hand-tuned** (no exact mix recipe) or are extensions outside the approved palettes (`#433730`, `#822828`, `#B03234`, `#8A5A12` / `#E8D8B8`).
 
 **No other colours may be introduced.** Hard-coded hex values outside `tokens.css` are a defect (NFR-MNT-03).
 
-### 2.3 Semantic tokens (components use only these)
+### 2.4 Semantic tokens (components use only these)
 
 | Token | Light | Dark |
 |---|---|---|
-| `--color-bg` | `#F8F5FD` | Phthalo Blue `#0E155E` |
-| `--color-bg-sunken` | `#EDE5F8` | `#080C3D` |
-| `--color-surface` (cards, inputs) | `#FFFFFF` | `#18207A` |
-| `--color-surface-raised` (hover, modals) | `#F1EBFB` | `#222C94` |
-| `--color-border` | `#DDD3EF` | `#2C3590` |
-| `--color-border-strong` (inputs) | `#767CB6` | `#5A64B8` |
-| `--color-text` | Phthalo Blue `#0E155E` | `#F4EFFC` |
-| `--color-text-muted` | `#4A4F8A` | `#C3C6EE` |
-| `--color-text-link` | Atlantis `#206ABC` | Periwinkle `#7997E6` |
-| `--color-primary` / `--color-on-primary` | Atlantis `#206ABC` / `#FFFFFF` | Phlox `#CAA9F3` / Phthalo `#0E155E` |
-| `--color-primary-hover` | `#1A5699` | `#D9C0F7` |
-| `--color-secondary` / on | `transparent` / Phthalo `#0E155E` | `transparent` / Phlox `#CAA9F3` |
-| `--color-accent` / `--color-accent-strong` | Phlox `#CAA9F3` / Verbena `#B37AD4` | Verbena `#B37AD4` / Phlox `#CAA9F3` |
-| `--color-focus-ring` | `#7A3FB0` | Phlox `#CAA9F3` |
-| `--color-danger` / `-text` / `-bg` / `--color-on-danger` | `#A32030` / `#A32030` / `#F9DDE0` / `#FFFFFF` | `#C0364A` / `#FF9AA5` / `#3A1230` / `#FFFFFF` |
-| `--color-success-text` / `-bg` | `#1B6B47` / `#E1F2EA` | `#8FE0B5` / `#0F3A4A` |
-| `--color-warning-text` / `-bg` | `#7A4A00` / `#FBE9C6` | `#F5D27A` / `#3A2F4F` |
-| `--color-overlay` | `rgba(14,21,94,0.55)` | `rgba(8,12,61,0.72)` |
+| `--color-bg` | Alabaster `#EFE6D8` | Obsidian `#14110F` |
+| `--color-bg-sunken` | `#E5D9C9` | `#0D0B0A` |
+| `--color-surface` (cards) | `#F8F4ED` | `#241C16` |
+| `--color-surface-raised` (modals, menus) | `#F8F4ED` | `#32251B` |
+| `--color-border` | Oatmeal `#D2C2AE` | Umber `#4A3525` |
+| `--color-border-strong` (inputs) | Taupe `#8E7F6E` | `#886D49` |
+| `--color-text` | Espresso `#2C221E` | Ivory `#E5D9C5` |
+| `--color-text-muted` | `#5D534C` | `#9C9385` |
+| `--color-text-link` | Olive `#555843` | Gold `#E6C280` |
+| `--color-primary` / `--color-on-primary` | Olive / Alabaster | Gold / Obsidian |
+| `--color-primary-hover` | `#4B4A3A` | `#EACB93` |
+| `--color-secondary` / on | Espresso / Alabaster | transparent (outline) / Ivory |
+| `--color-focus-ring` | Espresso | Gold |
+| `--color-danger` (fill) / on | Crimson / Alabaster | Crimson / Ivory |
+| `--color-danger-text` | Crimson | `#C28278` |
+| `--color-danger-bg` | `#E5CFC3` | `#361716` |
+| `--color-success-text` / bg | Olive / `#D8D1C2` | Ivory / Umber |
+| `--color-warning-text` / bg | `#8A5A12` / `#E8D8B8` | Gold / `#32251B` |
+| `--color-overlay` | `rgba(44,34,30,.55)` | `rgba(0,0,0,.65)` |
 
-### 2.4 Contrast verification (WCAG 2.1, computed)
+### 2.5 Contrast verification (WCAG 2.1, computed)
 
-Targets: 4.5:1 for normal text, 3:1 for large text, control borders, and focus rings.
-
-| Pairing | Ratio | Result |
-|---|---|---|
-| Light: text `#0E155E` on bg `#F8F5FD` | 15.1:1 | Pass |
-| Light: muted `#4A4F8A` on bg / surface | 7.0 / 7.6:1 | Pass |
-| Light: white on primary `#206ABC` / hover `#1A5699` | 5.5 / 7.4:1 | Pass |
-| Light: link `#206ABC` on bg | 5.1:1 | Pass |
-| Light: Phthalo on Phlox chip / Verbena chip | 8.1 / 5.2:1 | Pass |
-| Light: focus ring `#7A3FB0` on bg | 6.2:1 | Pass |
-| Light: input border `#767CB6` on bg | 3.65:1 | Pass (3:1) |
-| Light: danger `#A32030` on `#F9DDE0` | 5.9:1 | Pass |
-| Light: success `#1B6B47` on `#E1F2EA` | 5.6:1 | Pass |
-| Light: warning `#7A4A00` on `#FBE9C6` | 6.3:1 | Pass |
-| Dark: text `#F4EFFC` on bg / surface | 14.4 / 12.2:1 | Pass |
-| Dark: muted `#C3C6EE` on bg / surface | 9.8 / 8.3:1 | Pass |
-| Dark: Phthalo on primary `#CAA9F3` / hover | 8.1 / 10.0:1 | Pass |
-| Dark: link Periwinkle on bg | 5.7:1 | Pass |
-| Dark: focus ring Phlox on bg | 8.1:1 | Pass |
-| Dark: input border `#5A64B8` on bg | 3.07:1 | Pass (3:1) |
-| Dark: danger text `#FF9AA5` on `#3A1230` | 8.0:1 | Pass |
-| Dark: success `#8FE0B5` on `#0F3A4A` | 7.8:1 | Pass |
-| Dark: warning `#F5D27A` on `#3A2F4F` | 8.5:1 | Pass |
+| Pair | Ratio | Use | Pass |
+|---|---|---|---|
+| Light: Espresso on Alabaster | 12.5:1 | Body text | AA/AAA |
+| Light: Muted text `#5D534C` on Alabaster | 6.0:1 | Secondary text | AA |
+| Light: Olive on Alabaster | 5.9:1 | Links, primary button label (Alabaster on Olive) | AA |
+| Light: Crimson on Alabaster | 6.0:1 | Error text | AA |
+| Light: Taupe on Alabaster | 3.1:1 | Borders/icons only (≥3:1); never text | AA non-text |
+| Dark: Ivory on Obsidian | 13.5:1 | Body text | AA/AAA |
+| Dark: Gold on Obsidian | 11.1:1 | Links, primary button (Obsidian on Gold) | AA/AAA |
+| Dark: Ivory on Umber surface `#241C16` | 12.0:1 | Card text | AA/AAA |
+| Dark: Muted `#9C9385` on Obsidian / card | 6.2 / 5.5:1 | Secondary text | AA |
+| Dark: Ivory on Crimson | 5.3:1 | Danger button label | AA |
+| Dark: Danger text `#C28278` on Obsidian / card | 6.0 / 5.4:1 | Error text | AA |
+| Dark: Strong border `#886D49` on Obsidian | 3.9:1 | Input borders | AA non-text |
 
 **Rules arising from the table**
-1. Never put white text on Phlox, Verbena, or Periwinkle. Use Phthalo Blue `#0E155E` text on those three.
-2. Never use Atlantis `#206ABC` as text or icon on the dark background; use Phlox for primary and Periwinkle for links.
-3. White text on Atlantis is allowed in light mode (5.5:1).
-4. Gradients are decoration only (hero banners, empty states, and 404 page). No body text sits on the signature gradient.
-5. Dark-mode cards may carry a subtle `box-shadow: 0 0 24px rgba(121,151,230,0.12)` glow, removed under `prefers-reduced-motion` and `prefers-contrast: more`.
+1. Taupe is never text; in light mode it is only for input/outline borders and decorative icons.
+2. Olive on Oatmeal is large-text only.
+3. Crimson never appears as text on dark backgrounds; use `--color-danger-text`.
+4. The gold and crimson accents stay restrained: at most one gold filled button per viewport region; crimson only for errors, destructive actions and the "Reported" flag.
 
 ## 3. Typography
 
