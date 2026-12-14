@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: campus-business-hub-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && flask --app wsgi:app db upgrade
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FLASK_APP
+        value: wsgi:app
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SAMESITE
+        value: Lax
+      - key: SERVE_UPLOADS
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: RATELIMIT_STORAGE_URI
+        value: memory://
+      - key: TIMEZONE
+        value: Africa/Addis_Ababa
+      - key: LOG_LEVEL
+        value: INFO

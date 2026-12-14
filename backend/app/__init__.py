@@ -1,8 +1,9 @@
 import os
 from flask import Flask, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.config import CONFIG_MAP
-from app.extensions import csrf, db, limiter, login_manager, migrate
+from app.extensions import cors, csrf, db, limiter, login_manager, migrate
 from app.models import User
 from app.utils.errors import AppError, register_error_handlers
 
@@ -13,6 +14,7 @@ def create_app(config_name: str | None = None) -> Flask:
     cfg = CONFIG_MAP.get(env_name, CONFIG_MAP["development"])
     if env_name == "production":
         app.config.from_object(cfg())
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
     else:
         app.config.from_object(cfg)
 
@@ -23,6 +25,16 @@ def create_app(config_name: str | None = None) -> Flask:
     login_manager.init_app(app)
     csrf.init_app(app)
     limiter.init_app(app)
+    cors.init_app(
+        app,
+        resources={
+            r"/api/*": {"origins": app.config.get("CORS_ORIGINS", [])},
+            r"/uploads/*": {"origins": app.config.get("CORS_ORIGINS", [])},
+        },
+        supports_credentials=True,
+        allow_headers=["Content-Type", "X-CSRF-Token"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    )
 
     @login_manager.user_loader
     def load_user(user_id: str):
@@ -58,8 +70,8 @@ def create_app(config_name: str | None = None) -> Flask:
     app.register_blueprint(notifications_bp)
     app.register_blueprint(admin_bp)
 
-    # Serve uploads in development / testing (INC-020)
-    if env_name in ("development", "testing"):
+    # Serve uploads when enabled (dev/test by default, or production with persistent disk)
+    if app.config.get("SERVE_UPLOADS"):
         prefix = app.config["UPLOAD_URL_PREFIX"].rstrip("/")
 
         @app.get(f"{prefix}/<path:filename>")

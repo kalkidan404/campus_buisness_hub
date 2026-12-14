@@ -78,15 +78,25 @@ def process_and_save_image(file_storage, folder: str = "images") -> str:
     storage = get_storage(current_app)
     base_id = uuid.uuid4().hex
     base_rel = f"{folder}/{base_id}.{out_ext}"
+    saved_paths: list[str] = []
 
-    for size_name, max_w in DERIVED_SIZES.items():
-        variant = img.copy()
-        if variant.width > max_w or variant.height > max_w:
-            variant.thumbnail((max_w, max_w), Image.Resampling.LANCZOS)
-        buf = io.BytesIO()
-        variant.save(buf, format=out_fmt, quality=85, method=4)
-        rel_path = f"{folder}/{base_id}_{size_name}.{out_ext}"
-        storage.save(rel_path, buf.getvalue())
+    try:
+        for size_name, max_w in DERIVED_SIZES.items():
+            variant = img.copy()
+            if variant.width > max_w or variant.height > max_w:
+                variant.thumbnail((max_w, max_w), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            variant.save(buf, format=out_fmt, quality=85, method=4)
+            rel_path = f"{folder}/{base_id}_{size_name}.{out_ext}"
+            storage.save(rel_path, buf.getvalue())
+            saved_paths.append(rel_path)
+    except Exception:
+        for saved_path in saved_paths:
+            try:
+                storage.delete(saved_path)
+            except Exception:
+                pass
+        raise
 
     return base_rel
 
