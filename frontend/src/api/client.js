@@ -1,4 +1,15 @@
-const API_BASE = import.meta.env.VITE_API_BASE || '/api/v1';
+export function resolveApiBase(
+  baseUrl = import.meta.env.VITE_API_BASE_URL,
+  legacyBase = import.meta.env.VITE_API_BASE,
+) {
+  const raw = (baseUrl || '').trim().replace(/\/+$/, '');
+  if (raw) {
+    return raw.endsWith('/api/v1') ? raw : `${raw}/api/v1`;
+  }
+  return (legacyBase || '/api/v1').trim().replace(/\/+$/, '') || '/api/v1';
+}
+
+const API_BASE = resolveApiBase();
 
 let cachedCsrfToken = null;
 let onUnauthenticatedHandler = null;
@@ -19,7 +30,7 @@ export class ApiError extends Error {
 async function fetchCsrfToken() {
   const res = await fetch(`${API_BASE}/auth/csrf`, {
     method: 'GET',
-    credentials: 'same-origin',
+    credentials: 'include',
   });
   if (!res.ok) {
     throw new ApiError(res.status, 'SERVER_ERROR', 'Unable to initialize security token.');
@@ -54,7 +65,7 @@ async function request(method, path, { body, isFormData = false, retryCsrf = tru
   try {
     res = await fetch(`${API_BASE}${path}`, {
       method,
-      credentials: 'same-origin',
+      credentials: 'include',
       headers,
       body: payload,
     });
