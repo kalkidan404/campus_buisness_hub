@@ -35,6 +35,7 @@ class BaseConfig:
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
     WTF_CSRF_HEADERS = ["X-CSRF-Token"]
     WTF_CSRF_TIME_LIMIT = None
+    WTF_CSRF_SSL_STRICT = False
     CORS_ORIGINS = _parse_cors_origins(
         os.environ.get("CORS_ORIGINS"),
         ["http://localhost:5173", "http://127.0.0.1:5173"],

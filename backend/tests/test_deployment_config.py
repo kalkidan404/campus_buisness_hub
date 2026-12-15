@@ -57,3 +57,73 @@ def test_production_app_security_cors_and_health(monkeypatch):
     resp_other = client.get("/api/v1/health", headers={"Origin": "https://evil.example.com"})
     assert resp_other.status_code == 200
     assert resp_other.headers.get("Access-Control-Allow-Origin") is None
+
+
+def test_production_https_cross_origin_csrf_behind_proxyfix(monkeypatch):
+    from app.extensions import db
+
+    monkeypatch.setenv("SECRET_KEY", "a-very-long-and-random-production-secret-key-value")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///:memory:")
+    monkeypatch.setenv("CORS_ORIGINS", "https://campus-buisness-hub.vercel.app")
+    monkeypatch.setenv("SESSION_COOKIE_SAMESITE", "None")
+    monkeypatch.setenv("STORAGE_BACKEND", "cloudinary")
+    monkeypatch.setenv("CLOUDINARY_CLOUD_NAME", "demo-cloud")
+    monkeypatch.setenv("CLOUDINARY_API_KEY", "demo-api-key")
+    monkeypatch.setenv("CLOUDINARY_API_SECRET", "demo-api-secret")
+
+    prod_app = create_app("production")
+    assert prod_app.config["WTF_CSRF_SSL_STRICT"] is False
+    assert prod_app.config["SESSION_COOKIE_SECURE"] is True
+    assert prod_app.config["SESSION_COOKIE_HTTPONLY"] is True
+    assert prod_app.config["SESSION_COOKIE_SAMESITE"] == "None"
+
+    with prod_app.app_context():
+        db.create_all()
+
+    client = prod_app.test_client()
+    proxy_https_headers = {
+        "X-Forwarded-Proto": "https",
+        "X-Forwarded-Host": "campus-business-hub-api.onrender.com",
+        "Origin": "https://campus-buisness-hub.vercel.app",
+        "Referer": "https://campus-buisness-hub.vercel.app/register",
+    }
+
+    # 1. Missing CSRF token must still be rejected with 403
+    resp_missing = client.post(
+        "/api/v1/auth/register",
+        json={"full_name": "Test", "email": "a@aau.edu.et", "password": "Password123!", "role": "student"},
+        headers=proxy_https_headers,
+    )
+    assert resp_missing.status_code == 403
+    assert resp_missing.get_json()["error"]["code"] == "CSRF_FAILED"
+
+    # 2. Invalid CSRF token must still be rejected with 403
+    resp_invalid = client.post(
+        "/api/v1/auth/register",
+        json={"full_name": "Test", "email": "a@aau.edu.et", "password": "Password123!", "role": "student"},
+        headers={**proxy_https_headers, "X-CSRF-Token": "invalid-token"},
+    )
+    assert resp_invalid.status_code == 403
+    assert resp_invalid.get_json()["error"]["code"] == "CSRF_FAILED"
+
+    # 3. Valid CSRF token + HTTPS cross-origin Referer must succeed
+    csrf_resp = client.get("/api/v1/auth/csrf", headers=proxy_https_headers)
+    assert csrf_resp.status_code == 200
+    csrf_token = csrf_resp.get_json()["csrf_token"]
+
+    reg_resp = client.post(
+        "/api/v1/auth/register",
+        json={
+            "full_name": "Cross Origin Student",
+            "email": "crossorigin@aau.edu.et",
+            "password": "Password123!",
+            "role": "student",
+        },
+        headers={**proxy_https_headers, "X-CSRF-Token": csrf_token},
+    )
+    assert reg_resp.status_code == 201
+    assert reg_resp.get_json()["email"] == "crossorigin@aau.edu.et"
+
+    with prod_app.app_context():
+        db.session.remove()
+        db.drop_all()
