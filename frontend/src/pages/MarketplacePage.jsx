@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
-import { BusinessCard } from '../components/Cards';
+import { ExploreBusinessCard } from '../components/Cards';
 import { Pagination } from '../components/Pagination';
 import { Button } from '../components/Primitives';
 import { CategoryChip, SearchField } from '../components/SearchField';
@@ -79,31 +79,33 @@ export function MarketplacePage() {
   };
 
   return (
-    <div className="cbh-container py-5">
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div className="cbh-container py-4 py-md-5">
+      <div className="cbh-explore-header">
         <div>
-          <h1 className="cbh-h1 m-0">Marketplace</h1>
-          <div className="cbh-muted small mt-1">{data.total} approved businesses</div>
+          <h1 className="cbh-h1 m-0">Explore Businesses</h1>
+          <div className="cbh-muted small mt-1">
+            {data.total} {data.total === 1 ? 'approved business' : 'approved businesses'} to discover
+          </div>
         </div>
-        <div className="d-flex gap-2 align-items-center" style={{ minWidth: 220 }}>
+        <div className="d-flex gap-2 align-items-center">
           <label htmlFor="sort-select" className="small cbh-muted text-nowrap">
             Sort by
           </label>
           <select
             id="sort-select"
             className="cbh-select"
-            style={{ minHeight: 44 }}
+            style={{ width: 'auto', minWidth: 165 }}
             value={urlSort}
             onChange={(e) => updateParam('sort', e.target.value)}
           >
             <option value="newest">Newly approved</option>
-            <option value="rating">Top rated</option>
-            <option value="name">Name (A–Z)</option>
+            <option value="rating">Highest rated</option>
+            <option value="name">Name: A–Z</option>
           </select>
         </div>
       </div>
 
-      <div className="mb-3">
+      <div className="mb-3" style={{ maxWidth: 560 }}>
         <SearchField
           value={qInput}
           onChange={setQInput}
@@ -125,8 +127,8 @@ export function MarketplacePage() {
 
       {loading ? (
         <div className="row g-4">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div key={n} className="col-12 col-sm-6 col-lg-4">
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className="col-12">
               <SkeletonCard />
             </div>
           ))}
@@ -146,11 +148,9 @@ export function MarketplacePage() {
         />
       ) : (
         <>
-          <div className="row g-4">
+          <div>
             {data.items.map((biz) => (
-              <div key={biz.id} className="col-12 col-sm-6 col-lg-4">
-                <BusinessCard business={biz} />
-              </div>
+              <ExploreBusinessCard key={biz.id} business={biz} />
             ))}
           </div>
           <Pagination

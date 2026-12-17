@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { Button, IconButton, ThemeToggle } from './Primitives';
@@ -39,13 +39,13 @@ export function NotificationBell() {
 
   return (
     <Link to="/notifications" className="cbh-icon-btn" aria-label={`Notifications (${unread} unread)`}>
-      <i className="bi bi-bell" style={{ fontSize: 20 }} aria-hidden="true" />
+      <i className="bi bi-bell" style={{ fontSize: 18 }} aria-hidden="true" />
       {unread > 0 && (
         <span
           className="position-absolute top-0 end-0 translate-middle-y badge rounded-pill"
           style={{
-            backgroundColor: 'var(--color-primary)',
-            color: 'var(--color-on-primary)',
+            backgroundColor: 'var(--action)',
+            color: 'var(--on-action)',
             fontSize: '0.65rem',
           }}
         >
@@ -56,83 +56,308 @@ export function NotificationBell() {
   );
 }
 
+function CampusHubWordmark() {
+  return (
+    <svg
+      viewBox="0 0 330 70"
+      className="cbh-wordmark-svg"
+      role="img"
+      aria-label="Campus Hub"
+    >
+      <text
+        x="165"
+        y="48"
+        textAnchor="middle"
+        fill="currentColor"
+        style={{
+          fontFamily: 'var(--font-wordmark)',
+          fontStyle: 'italic',
+          fontWeight: 600,
+          fontSize: '53px',
+          letterSpacing: '-3px',
+          fontVariationSettings: '"SOFT" 100, "WONK" 1',
+        }}
+      >
+        Campus Hub
+      </text>
+      <path
+        d="M 118 58 Q 165 64 212 58"
+        fill="none"
+        stroke="var(--gold)"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function AppHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [categories, setCategories] = useState([]);
+  const [hoveredCat, setHoveredCat] = useState(null);
+  const accountRef = useRef(null);
+
+  useEffect(() => {
+    api
+      .get('/categories', { suppressAuthRedirect: true })
+      .then((cats) => setCategories(cats || []))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setAccountOpen(false);
+    setHoveredCat(null);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (accountRef.current && !accountRef.current.contains(e.target)) {
+        setAccountOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
     setMobileOpen(false);
+    setAccountOpen(false);
     navigate('/');
   };
 
+  const submitSearch = (e) => {
+    e.preventDefault();
+    const trimmed = searchTerm.trim();
+    setSearchOpen(false);
+    navigate(trimmed ? `/businesses?q=${encodeURIComponent(trimmed)}` : '/businesses');
+  };
+
+  const activeCategoryId = new URLSearchParams(location.search).get('category_id') || '';
+  const isDirectoryActive = location.pathname === '/' || location.pathname.startsWith('/businesses');
+  const isBusinessPortalActive = location.pathname.startsWith('/owner') || location.pathname.startsWith('/admin');
+
   return (
-    <header className="cbh-header">
-      <div className="cbh-container d-flex align-items-center justify-content-between gap-3">
-        <div className="d-flex align-items-center gap-3">
-          <Link to="/" className="cbh-wordmark">
-            Campus Business Hub
-          </Link>
-          <nav className="d-none d-lg-flex align-items-center gap-1" aria-label="Main navigation">
-            <NavLink to="/businesses" className="cbh-nav-link">
-              Marketplace
-            </NavLink>
+    <header className="cbh-header" onMouseLeave={() => setHoveredCat(null)}>
+      {/* Tier 1: Top Utility Bar */}
+      <div className="cbh-utility-bar">
+        <div className="cbh-container cbh-utility-inner">
+          <div className="d-flex align-items-center gap-3">
+            <Link to="/" className={`cbh-utility-tab ${isDirectoryActive ? 'active' : ''}`}>
+              Directory
+            </Link>
+            <span className="cbh-utility-divider" aria-hidden="true" />
+            <Link
+              to={user?.role === 'owner' ? '/owner' : user?.role === 'admin' ? '/admin' : '/register?role=owner'}
+              className={`cbh-utility-tab ${isBusinessPortalActive ? 'active' : ''}`}
+            >
+              {user?.role === 'admin' ? 'Admin hub' : 'For businesses'}
+            </Link>
+          </div>
+
+          <div className="d-flex align-items-center gap-1">
+            <IconButton label="Search Campus Hub" className="d-lg-none" onClick={() => setSearchOpen(true)}>
+              <i className="bi bi-search" style={{ fontSize: 17 }} aria-hidden="true" />
+            </IconButton>
+            <NotificationBell />
+            <ThemeToggle />
+
             {user?.role === 'student' && (
-              <NavLink to="/my/bookings" className="cbh-nav-link">
-                My bookings
-              </NavLink>
+              <Link to="/my/bookings" className="cbh-utility-tab gap-2 ms-1" aria-label="My Bookings">
+                <i className="bi bi-calendar-check" style={{ fontSize: 16 }} aria-hidden="true" />
+                <span className="d-none d-lg-inline">My Bookings</span>
+              </Link>
             )}
             {user?.role === 'owner' && (
-              <NavLink to="/owner" className="cbh-nav-link">
-                Owner hub
-              </NavLink>
+              <Link to="/owner" className="cbh-utility-tab gap-2 ms-1">
+                <i className="bi bi-shop" style={{ fontSize: 16 }} aria-hidden="true" />
+                <span className="d-none d-lg-inline">Owner hub</span>
+              </Link>
             )}
             {user?.role === 'admin' && (
-              <NavLink to="/admin" className="cbh-nav-link">
-                Admin
-              </NavLink>
+              <Link to="/admin" className="cbh-utility-tab gap-2 ms-1">
+                <i className="bi bi-shield-check" style={{ fontSize: 16 }} aria-hidden="true" />
+                <span className="d-none d-lg-inline">Admin</span>
+              </Link>
             )}
-          </nav>
-        </div>
 
-        <div className="d-flex align-items-center gap-1">
-          <Link to="/businesses" className="cbh-icon-btn d-lg-none" aria-label="Search marketplace">
-            <i className="bi bi-search" style={{ fontSize: 18 }} aria-hidden="true" />
-          </Link>
-          <ThemeToggle />
-          <NotificationBell />
+            <div className="cbh-dropdown-wrap" ref={accountRef}>
+              <IconButton
+                label="Account menu"
+                aria-expanded={accountOpen}
+                onClick={() => setAccountOpen((prev) => !prev)}
+              >
+                <i className="bi bi-person" style={{ fontSize: 19 }} aria-hidden="true" />
+              </IconButton>
 
-          {user ? (
-            <div className="d-none d-lg-flex align-items-center gap-1 ms-1">
-              <NavLink to="/account" className="cbh-nav-link">
-                {user.full_name.split(' ')[0]}
-              </NavLink>
-              <Button variant="ghost" size="sm" onClick={handleLogout}>
-                Log out
-              </Button>
+              {accountOpen && (
+                <div className="cbh-dropdown-menu" role="menu" aria-label="Account navigation">
+                  {user ? (
+                    <>
+                      <div className="px-3 py-2 border-bottom mb-1" style={{ borderColor: 'var(--line)' }}>
+                        <div className="fw-bold small">{user.full_name}</div>
+                        <div className="cbh-muted text-capitalize" style={{ fontSize: '0.75rem' }}>
+                          {user.role}
+                        </div>
+                      </div>
+                      <Link to="/account" className="cbh-dropdown-item" role="menuitem">
+                        <i className="bi bi-person-gear" aria-hidden="true" />
+                        <span>Account settings</span>
+                      </Link>
+                      {user.role === 'student' && (
+                        <Link to="/my/bookings" className="cbh-dropdown-item" role="menuitem">
+                          <i className="bi bi-calendar-check" aria-hidden="true" />
+                          <span>My bookings</span>
+                        </Link>
+                      )}
+                      {user.role === 'owner' && (
+                        <Link to="/owner" className="cbh-dropdown-item" role="menuitem">
+                          <i className="bi bi-shop" aria-hidden="true" />
+                          <span>Owner dashboard</span>
+                        </Link>
+                      )}
+                      {user.role === 'admin' && (
+                        <Link to="/admin" className="cbh-dropdown-item" role="menuitem">
+                          <i className="bi bi-shield-check" aria-hidden="true" />
+                          <span>Admin dashboard</span>
+                        </Link>
+                      )}
+                      {user.role !== 'admin' && (
+                        <Link to="/notifications" className="cbh-dropdown-item" role="menuitem">
+                          <i className="bi bi-bell" aria-hidden="true" />
+                          <span>Notifications</span>
+                        </Link>
+                      )}
+                      <button type="button" className="cbh-dropdown-item" role="menuitem" onClick={handleLogout}>
+                        <i className="bi bi-box-arrow-right" aria-hidden="true" />
+                        <span>Log out</span>
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link to="/login" className="cbh-dropdown-item" role="menuitem">
+                        <i className="bi bi-box-arrow-in-right" aria-hidden="true" />
+                        <span>Log in</span>
+                      </Link>
+                      <Link to="/register" className="cbh-dropdown-item" role="menuitem">
+                        <i className="bi bi-person-plus" aria-hidden="true" />
+                        <span>Register</span>
+                      </Link>
+                      <Link to="/register?role=owner" className="cbh-dropdown-item" role="menuitem">
+                        <i className="bi bi-shop" aria-hidden="true" />
+                        <span>Register a business</span>
+                      </Link>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
-          ) : (
-            <div className="d-none d-lg-flex align-items-center gap-2 ms-1">
-              <Link to="/login" className="cbh-btn cbh-btn-ghost cbh-btn-sm">
-                Log in
-              </Link>
-              <Link to="/register" className="cbh-btn cbh-btn-primary cbh-btn-sm">
-                Register
-              </Link>
-            </div>
-          )}
-
-          <IconButton
-            label="Open navigation menu"
-            className="d-lg-none"
-            onClick={() => setMobileOpen(true)}
-          >
-            <i className="bi bi-list" style={{ fontSize: 22 }} aria-hidden="true" />
-          </IconButton>
+          </div>
         </div>
       </div>
 
+      {/* Tier 2: Masthead Row */}
+      <div className="cbh-container">
+        <div className="cbh-masthead-row">
+          <div className="d-flex align-items-center">
+            <IconButton label="Open navigation menu" className="d-lg-none" onClick={() => setMobileOpen(true)}>
+              <i className="bi bi-list" style={{ fontSize: 22 }} aria-hidden="true" />
+            </IconButton>
+            <div className="d-none d-lg-inline-flex cbh-locale-pill">
+              <span className="cbh-locale-badge" aria-hidden="true">
+                <i className="bi bi-geo-alt" />
+              </span>
+              <span>AAU 4 Kilo</span>
+              <span className="cbh-muted">|</span>
+              <span>ETB</span>
+            </div>
+          </div>
+
+          <Link to="/" className="cbh-wordmark-svg-link" style={{ color: 'var(--ink)' }}>
+            <CampusHubWordmark />
+          </Link>
+
+          <form className="cbh-header-search d-none d-lg-flex" onSubmit={submitSearch} role="search">
+            <i className="bi bi-search cbh-muted" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search businesses…"
+              aria-label="Search businesses"
+            />
+          </form>
+        </div>
+      </div>
+
+      {/* Tier 3: Desktop Category Navigation Bar */}
+      <nav className="cbh-cat-bar d-none d-lg-block" aria-label="Category navigation">
+        <div className="cbh-container">
+          <div className="cbh-cat-list">
+            <Link
+              to="/businesses"
+              className={`cbh-cat-tab ${location.pathname === '/businesses' && !activeCategoryId ? 'active' : ''}`}
+              onMouseEnter={() => setHoveredCat(null)}
+            >
+              ALL
+            </Link>
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/businesses?category_id=${cat.id}`}
+                className={`cbh-cat-tab ${activeCategoryId === String(cat.id) ? 'active' : ''}`}
+                onMouseEnter={() => setHoveredCat(cat)}
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {hoveredCat && (
+          <div className="cbh-mega-menu">
+            <div className="cbh-container">
+              <div className="row align-items-center g-4">
+                <div className="col-md-5">
+                  <div className="cbh-eyebrow mb-2">Browse Campus Hub</div>
+                  <h3 className="cbh-h2 mb-3">{hoveredCat.name}</h3>
+                  <Link
+                    to={`/businesses?category_id=${hoveredCat.id}`}
+                    className="cbh-btn cbh-btn-primary cbh-btn-sm"
+                    onClick={() => setHoveredCat(null)}
+                  >
+                    <span>Explore category</span>
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </Link>
+                </div>
+                <div className="col-md-7">
+                  <Link
+                    to={`/businesses?category_id=${hoveredCat.id}`}
+                    className="cbh-mega-featured"
+                    onClick={() => setHoveredCat(null)}
+                  >
+                    <div>
+                      <div className="small opacity-75">AAU 4 Kilo Directory</div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>
+                        Discover {hoveredCat.name}
+                      </div>
+                    </div>
+                    <i className="bi bi-arrow-up-right" style={{ fontSize: 22 }} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
           className="cbh-modal-backdrop"
@@ -145,58 +370,109 @@ export function AppHeader() {
         >
           <div className="cbh-modal-dialog">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <span className="cbh-wordmark">Menu</span>
+              <span className="cbh-wordmark" style={{ fontSize: '1.35rem' }}>
+                Browse categories
+              </span>
               <IconButton label="Close menu" onClick={() => setMobileOpen(false)}>
                 <i className="bi bi-x-lg" aria-hidden="true" />
               </IconButton>
             </div>
-            <nav className="d-flex flex-column gap-2">
-              <NavLink to="/businesses" className="cbh-nav-link" onClick={() => setMobileOpen(false)}>
-                Marketplace
+            <nav className="d-flex flex-column gap-1">
+              <NavLink to="/businesses" className="cbh-dropdown-item fw-bold" onClick={() => setMobileOpen(false)}>
+                All businesses
               </NavLink>
-              {user?.role === 'student' && (
-                <NavLink to="/my/bookings" className="cbh-nav-link" onClick={() => setMobileOpen(false)}>
-                  My bookings
-                </NavLink>
-              )}
-              {user?.role === 'owner' && (
-                <NavLink to="/owner" className="cbh-nav-link" onClick={() => setMobileOpen(false)}>
-                  Owner hub
-                </NavLink>
-              )}
-              {user?.role === 'admin' && (
-                <NavLink to="/admin" className="cbh-nav-link" onClick={() => setMobileOpen(false)}>
-                  Admin
-                </NavLink>
-              )}
+              {categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/businesses?category_id=${cat.id}`}
+                  className="cbh-dropdown-item"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {cat.name}
+                </Link>
+              ))}
+              <hr className="my-2" style={{ borderColor: 'var(--line)' }} />
               {user ? (
                 <>
-                  <NavLink to="/account" className="cbh-nav-link" onClick={() => setMobileOpen(false)}>
+                  {user.role === 'student' && (
+                    <NavLink to="/my/bookings" className="cbh-dropdown-item" onClick={() => setMobileOpen(false)}>
+                      My bookings
+                    </NavLink>
+                  )}
+                  {user.role === 'owner' && (
+                    <NavLink to="/owner" className="cbh-dropdown-item" onClick={() => setMobileOpen(false)}>
+                      Owner hub
+                    </NavLink>
+                  )}
+                  {user.role === 'admin' && (
+                    <NavLink to="/admin" className="cbh-dropdown-item" onClick={() => setMobileOpen(false)}>
+                      Admin dashboard
+                    </NavLink>
+                  )}
+                  <NavLink to="/account" className="cbh-dropdown-item" onClick={() => setMobileOpen(false)}>
                     Account settings
                   </NavLink>
-                  <Button variant="secondary" onClick={handleLogout}>
+                  <Button variant="secondary" className="mt-2" onClick={handleLogout}>
                     Log out
                   </Button>
                 </>
               ) : (
-                <>
+                <div className="d-flex gap-2 mt-2">
                   <Link
                     to="/login"
-                    className="cbh-btn cbh-btn-secondary w-100"
+                    className="cbh-btn cbh-btn-secondary flex-grow-1"
                     onClick={() => setMobileOpen(false)}
                   >
                     Log in
                   </Link>
                   <Link
                     to="/register"
-                    className="cbh-btn cbh-btn-primary w-100"
+                    className="cbh-btn cbh-btn-primary flex-grow-1"
                     onClick={() => setMobileOpen(false)}
                   >
                     Register
                   </Link>
-                </>
+                </div>
               )}
             </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Search Modal */}
+      {searchOpen && (
+        <div
+          className="cbh-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search Campus Hub"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSearchOpen(false);
+          }}
+        >
+          <div className="cbh-modal-dialog">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="cbh-h3 m-0">Search Campus Hub</h2>
+              <IconButton label="Close search" onClick={() => setSearchOpen(false)}>
+                <i className="bi bi-x-lg" aria-hidden="true" />
+              </IconButton>
+            </div>
+            <form onSubmit={submitSearch}>
+              <div className="cbh-search cbh-search-lg mb-3">
+                <i className="bi bi-search cbh-search-icon" aria-hidden="true" />
+                <input
+                  type="search"
+                  className="cbh-search-input"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search businesses, food, tutoring…"
+                  autoFocus
+                />
+              </div>
+              <Button type="submit" className="w-100">
+                Search directory
+              </Button>
+            </form>
           </div>
         </div>
       )}
@@ -207,14 +483,14 @@ export function AppHeader() {
 export function Footer() {
   return (
     <footer className="cbh-footer">
-      <div className="cbh-container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-        <div>
-          <div className="cbh-wordmark">Campus Business Hub</div>
-          <div className="small cbh-muted">AAU 4 Kilo student businesses</div>
+      <div className="cbh-container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 gap-md-3">
+        <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-3">
+          <span className="cbh-wordmark">Campus Hub</span>
+          <span className="small opacity-75">AAU 4 Kilo · Student Business Directory</span>
         </div>
         <div className="d-flex flex-wrap gap-3 small">
-          <Link to="/businesses">Marketplace</Link>
-          <Link to="/register">Register your business</Link>
+          <Link to="/businesses">Directory</Link>
+          <Link to="/register?role=owner">For businesses</Link>
           <Link to="/login">Log in</Link>
         </div>
       </div>
@@ -227,6 +503,12 @@ export function WorkspaceLayout({ items, moreItems = [], children }) {
 
   return (
     <div className="cbh-container py-4">
+      <div className="mb-3">
+        <Link to="/" className="small fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+          <i className="bi bi-chevron-left" aria-hidden="true" />
+          <span>Back to directory</span>
+        </Link>
+      </div>
       <div className="cbh-workspace">
         <aside className="cbh-rail" aria-label="Section navigation">
           {[...items, ...moreItems].map((item) => (
@@ -276,11 +558,11 @@ export function WorkspaceLayout({ items, moreItems = [], children }) {
                   <NavLink
                     key={item.to}
                     to={item.to}
-                    className="cbh-nav-link"
+                    className="cbh-dropdown-item"
                     onClick={() => setMoreOpen(false)}
                   >
-                    <i className={`bi ${item.icon} me-2`} aria-hidden="true" />
-                    {item.label}
+                    <i className={`bi ${item.icon}`} aria-hidden="true" />
+                    <span>{item.label}</span>
                   </NavLink>
                 ))}
               </div>

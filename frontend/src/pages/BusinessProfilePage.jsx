@@ -164,6 +164,12 @@ export function BusinessProfilePage() {
 
   return (
     <div className="cbh-container py-4">
+      <div className="mb-3">
+        <Link to="/businesses" className="small fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+          <i className="bi bi-chevron-left" aria-hidden="true" />
+          <span>Back to directory</span>
+        </Link>
+      </div>
       {biz.status && biz.status !== 'approved' && (
         <div className="cbh-surface mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div className="d-flex align-items-center gap-2">
@@ -203,7 +209,15 @@ export function BusinessProfilePage() {
 
         <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mt-3 mb-4">
           <div>
-            <div className="cbh-eyebrow mb-1">{biz.category?.name}</div>
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+              {biz.category?.name && <span className="cbh-mint-pill">{biz.category.name}</span>}
+              {(!biz.status || biz.status === 'approved') && (
+                <span className="cbh-mint-pill">
+                  <i className="bi bi-shield-check" aria-hidden="true" />
+                  <span>Verified</span>
+                </span>
+              )}
+            </div>
             <h1 className="cbh-h1 m-0">{biz.name}</h1>
             <div className="d-flex flex-wrap align-items-center gap-3 mt-2 small">
               <a href="#reviews" className="text-decoration-none">

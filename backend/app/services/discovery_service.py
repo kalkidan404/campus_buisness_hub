@@ -1,4 +1,5 @@
 from sqlalchemy import exists, func, or_
+from sqlalchemy.orm import selectinload
 from app.extensions import db
 from app.models import (
     Announcement,
@@ -20,7 +21,9 @@ def list_active_categories():
 
 
 def search_businesses(q: str | None = None, category_id: str | None = None, sort: str = "newest"):
-    query = Business.query.filter(Business.status == BusinessStatus.APPROVED.value)
+    query = Business.query.options(
+        selectinload(Business.listings).selectinload(Listing.images)
+    ).filter(Business.status == BusinessStatus.APPROVED.value)
 
     if category_id is not None and category_id != "":
         try:

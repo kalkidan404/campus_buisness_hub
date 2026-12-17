@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import App from '../App';
 import { BookingRow } from '../components/BookingRow';
-import { BusinessCard } from '../components/Cards';
+import { BusinessCard, ExploreBusinessCard } from '../components/Cards';
 import { Price } from '../components/Primitives';
 
 describe('Campus Business Hub UI', () => {
@@ -34,7 +34,7 @@ describe('Campus Business Hub UI', () => {
 
   it('renders landing hero and toggles light/dark theme', async () => {
     render(<App />);
-    expect(await screen.findByText(/Every student business on campus, in one place\./i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Top Rated Businesses/i })).toBeInTheDocument();
 
     const toggle = screen.getByRole('button', { name: /Switch to dark mode/i });
     fireEvent.click(toggle);
@@ -96,5 +96,33 @@ describe('Campus Business Hub UI', () => {
     expect(onDecline).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     expect(onAccept).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders ExploreBusinessCard with listings_preview offerings', () => {
+    render(
+      <MemoryRouter>
+        <ExploreBusinessCard
+          business={{
+            id: 7,
+            name: 'The Quad Grill',
+            category: { id: 1, name: 'Food and beverages' },
+            short_description: 'Hand-smashed burgers on campus.',
+            location_description: 'Student Union, Ground Floor',
+            opening_hours: 'Mon-Sat, 11 AM - 8 PM',
+            rating_avg: 4.9,
+            rating_count: 128,
+            listings_preview: [
+              { id: 101, name: 'Classic Smash Burger', price: 350, accepts_bookings: false, listing_type: 'product' },
+              { id: 102, name: 'Catering Box', price: 1500, accepts_bookings: true, listing_type: 'service' },
+            ],
+          }}
+        />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('The Quad Grill')).toBeInTheDocument();
+    expect(screen.getByText('Classic Smash Burger')).toBeInTheDocument();
+    expect(screen.getByText('ETB 350')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Order' })).toHaveAttribute('href', '/listings/101');
+    expect(screen.getByRole('link', { name: 'Book' })).toHaveAttribute('href', '/listings/102');
   });
 });

@@ -1,234 +1,257 @@
 /* =====================================================================
-   Campus Business Hub — Design Tokens (single source of truth)
-   Visual identity: Minimalist Earthy Boutique (light) +
-                    High-Contrast Quiet Luxury (dark)  — OFFICIALLY APPROVED.
-
-   Layers:
-     1. Palette primitives  — the ten approved colours (do not change).
-     2. Derived primitives  — tints computed from approved colours (documented).
-     3. Semantic tokens     — what components use. Components NEVER use hex.
-     4. Non-colour tokens   — type, space, radius, shadow, motion, z-index.
-     5. Bootstrap bridge    — maps tokens onto Bootstrap 5.3 CSS variables.
-
-   Theme switch: <html data-theme="light|dark">. An inline script in
-   index.html sets it before first paint from localStorage "cbh-theme",
-   falling back to prefers-color-scheme (FR-UI-01, FR-UI-02).
+   Campus Business Hub — Design Tokens (Figma Reference + Brand Palettes)
+   Light Mode: Tawny Port & Sage Mint
+   Dark Mode:  Black Plum & Burnt Orange
+   Typography: DM Sans (UI/body), Playfair Display (headings), Fraunces 600 Italic (wordmark)
    ===================================================================== */
 
-/* ---------- 1. Approved palette primitives ---------- */
+/* ---------- 1. Brand palette primitives ---------- */
 :root {
-  /* Light — Minimalist Boutique */
-  --cbh-warm-alabaster: #EFE6D8;
-  --cbh-oatmeal-sand:   #D2C2AE;
-  --cbh-warm-taupe:     #8E7F6E;
-  --cbh-muted-olive:    #555843;
-  --cbh-deep-espresso:  #2C221E;
+  /* Light — Tawny Port & Sage Mint */
+  --cbh-tawny-port:    #4C1924;
+  --cbh-rich-wine:     #66222F;
+  --cbh-sage-mint:     #85A98F;
+  --cbh-soft-celadon:  #A7C2AE;
+  --cbh-alabaster:     #EFECE6;
+  --cbh-brushed-brass: #B89858;
 
-  /* Dark — High-Contrast Luxury */
-  --cbh-obsidian:       #14110F;
-  --cbh-dark-umber:     #4A3525;
-  --cbh-champagne-gold: #E6C280;
-  --cbh-warm-ivory:     #E5D9C5;
-  --cbh-velvet-crimson: #9E2A2B;
+  /* Light neutrals */
+  --cbh-panel-light:   #FFFFFF;
+  --cbh-cream-light:   #F7F4EE;
+  --cbh-utility-light: #F9F7F8;
+  --cbh-muted-light:   #604D50;
+  --cbh-line-light:    #D6CFC4;
 
-  /* ---------- 2. Derived primitives (mixes of approved colours) ---------- */
-  --cbh-d-alabaster-raised:  #F8F4ED; /* alabaster 45% + white 55%          */
-  --cbh-d-alabaster-sunken:  #E5D9C9; /* alabaster 65% + oatmeal 35%        */
-  --cbh-d-espresso-muted:    #5D534C; /* espresso 25% + alabaster 75%       */
-  --cbh-d-olive-hover:       #4B4A3A; /* olive 75% + espresso 25%           */
-  --cbh-d-olive-tint:        #D8D1C2; /* alabaster 85% + olive 15%          */
-  --cbh-d-crimson-tint-l:    #E5CFC3; /* alabaster 88% + crimson 12%        */
-  --cbh-d-warning-l:         #8A5A12; /* extension: warning text (light)    */
+  /* Dark — Black Plum & Burnt Orange */
+  --cbh-black-plum:    #231420;
+  --cbh-dusk-plum:     #46263A;
+  --cbh-cocoa-plum:    #3D2424;
+  --cbh-burnt-orange:  #A84A1E;
+  --cbh-copper-amber:  #D97836;
+  --cbh-warm-ivory:    #E5D7C3;
 
-  --cbh-d-obsidian-sunken:   #0D0B0A; /* obsidian 65% + black 35%           */
-  --cbh-d-umber-surface:     #241C16; /* obsidian 70% + umber 30%           */
-  --cbh-d-umber-raised:      #32251B; /* obsidian 45% + umber 55%           */
-  --cbh-d-ivory-muted:       #9C9385; /* ivory 65% + obsidian 35%           */
-  --cbh-d-gold-hover:        #EACB93; /* gold 85% + white 15%               */
-  --cbh-d-umber-gold-border: #886D49; /* umber 60% + gold 40%               */
-  --cbh-d-crimson-text-d:    #C28278; /* crimson 50% + ivory 50%            */
-  --cbh-d-crimson-tint-d:    #361716; /* obsidian 75% + crimson 25%         */
+  /* Dark supporting tones */
+  --cbh-muted-dark:    #C4B3A1;
+  --cbh-line-dark:     #654353;
+  --cbh-mint-dark:     #513025;
+  --cbh-mint-ink-dark: #F1B98F;
+  --cbh-gold-dark:     #E68F53;
+  --cbh-mast-text-d:   #FFF5E9;
 }
 
-/* ---------- 3. Semantic tokens: LIGHT (default) ---------- */
+/* ---------- 2. Semantic tokens: LIGHT (default) ---------- */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-bg:              var(--cbh-warm-alabaster);
-  --color-bg-sunken:       var(--cbh-d-alabaster-sunken);
-  --color-surface:         var(--cbh-d-alabaster-raised);
-  --color-surface-raised:  var(--cbh-d-alabaster-raised);
-  --color-inverse-bg:      var(--cbh-deep-espresso);
-  --color-inverse-text:    var(--cbh-warm-alabaster);
+  --paper:      var(--cbh-alabaster);
+  --panel:      var(--cbh-panel-light);
+  --cream:      var(--cbh-cream-light);
+  --ink:        var(--cbh-tawny-port);
+  --muted:      var(--cbh-muted-light);
+  --line:       var(--cbh-line-light);
+  --action:     var(--cbh-tawny-port);
+  --on-action:  #FFFFFF;
+  --mint:       var(--cbh-soft-celadon);
+  --mint-ink:   var(--cbh-tawny-port);
+  --gold:       var(--cbh-brushed-brass);
+  --mast:       var(--cbh-tawny-port);
+  --mast-text:  var(--cbh-alabaster);
+  --mast-soft:  var(--cbh-soft-celadon);
+  --wine:       var(--cbh-rich-wine);
+  --sage:       var(--cbh-sage-mint);
+  --utility:    var(--cbh-utility-light);
+  --utility-ink: var(--cbh-tawny-port);
+  --search:     var(--cbh-alabaster);
 
-  --color-border:          var(--cbh-oatmeal-sand);
-  --color-border-strong:   var(--cbh-warm-taupe);   /* UI boundaries (3.1:1) */
-  --color-divider:         var(--cbh-oatmeal-sand);
+  /* Semantic aliases used across CBH components */
+  --color-bg:              var(--paper);
+  --color-bg-sunken:       var(--cream);
+  --color-surface:         var(--panel);
+  --color-surface-raised:  var(--cream);
+  --color-inverse-bg:      var(--mast);
+  --color-inverse-text:    var(--mast-text);
 
-  --color-text:            var(--cbh-deep-espresso); /* 12.5:1 on bg */
-  --color-text-muted:      var(--cbh-d-espresso-muted); /* 6.0:1 on bg */
-  --color-text-decorative: var(--cbh-warm-taupe);    /* NOT for body text (3.1:1) */
-  --color-text-link:       var(--cbh-muted-olive);   /* 5.9:1 on bg */
-  --color-text-link-hover: var(--cbh-deep-espresso);
+  --color-border:          var(--line);
+  --color-border-strong:   #9E8D90;
+  --color-divider:         var(--line);
 
-  --color-primary:         var(--cbh-muted-olive);
-  --color-primary-hover:   var(--cbh-d-olive-hover);
-  --color-on-primary:      var(--cbh-warm-alabaster); /* 5.9:1 */
-  --color-primary-tint:    var(--cbh-d-olive-tint);
+  --color-text:            var(--ink);
+  --color-text-muted:      var(--muted);
+  --color-text-decorative: #8A7A7C;
+  --color-text-link:       var(--cbh-rich-wine);
+  --color-text-link-hover: var(--cbh-tawny-port);
 
-  --color-secondary:       var(--cbh-deep-espresso);
-  --color-secondary-hover: #433730;
-  --color-on-secondary:    var(--cbh-warm-alabaster);
+  --color-primary:         var(--action);
+  --color-primary-hover:   var(--cbh-rich-wine);
+  --color-on-primary:      var(--on-action);
+  --color-primary-tint:    var(--mint);
 
-  --color-accent:          var(--cbh-muted-olive);   /* stars, highlights */
-  --color-accent-strong:   var(--cbh-muted-olive);
-  --color-on-accent:       var(--cbh-warm-alabaster);
-  --color-focus-ring:      var(--cbh-deep-espresso);
+  --color-secondary:       var(--panel);
+  --color-secondary-hover: var(--cream);
+  --color-on-secondary:    var(--ink);
 
-  --color-success-text:    var(--cbh-muted-olive);
-  --color-success-bg:      var(--cbh-d-olive-tint);
-  --color-warning-text:    var(--cbh-d-warning-l);
-  --color-warning-bg:      #E8D8B8;
-  --color-danger:          var(--cbh-velvet-crimson); /* 6.0:1 on bg */
-  --color-danger-hover:    #822828; /* crimson 75% + espresso 25% */
-  --color-on-danger:       var(--cbh-warm-alabaster);
-  --color-danger-text:     var(--cbh-velvet-crimson);
-  --color-danger-bg:       var(--cbh-d-crimson-tint-l);
-  --color-info-text:       var(--cbh-deep-espresso);
-  --color-info-bg:         var(--cbh-d-alabaster-sunken);
+  --color-accent:          var(--gold);
+  --color-accent-strong:   var(--mint);
+  --color-on-accent:       var(--ink);
+  --color-focus-ring:      var(--cbh-tawny-port);
 
-  --color-overlay:         rgba(44, 34, 30, 0.55);
-  --color-image-scrim:     linear-gradient(to top, rgba(44,34,30,.55), rgba(44,34,30,0));
+  --color-success-text:    #265336;
+  --color-success-bg:      #DCE9DF;
+  --color-warning-text:    #754C12;
+  --color-warning-bg:      #F4E6CC;
+  --color-danger:          #9E2A2B;
+  --color-danger-hover:    #7D1F20;
+  --color-on-danger:       #FFFFFF;
+  --color-danger-text:     #9E2A2B;
+  --color-danger-bg:       #F7E0E0;
+  --color-info-text:       var(--ink);
+  --color-info-bg:         var(--mint);
 
-  --shadow-sm: 0 1px 2px rgba(44, 34, 30, 0.06);
-  --shadow-md: 0 2px 4px rgba(44, 34, 30, 0.05), 0 8px 24px rgba(44, 34, 30, 0.08);
-  --shadow-lg: 0 4px 8px rgba(44, 34, 30, 0.06), 0 20px 48px rgba(44, 34, 30, 0.12);
+  --color-overlay:         rgba(76, 25, 36, 0.52);
+  --color-image-scrim:     linear-gradient(to top, rgba(76, 25, 36, 0.55), rgba(76, 25, 36, 0));
+
+  --shadow-sm: 0 1px 2px rgba(76, 25, 36, 0.05);
+  --shadow-md: 0 4px 12px rgba(76, 25, 36, 0.08);
+  --shadow-lg: 0 14px 24px -12px rgba(76, 25, 36, 0.35);
 }
 
-/* ---------- 3b. Semantic tokens: DARK ---------- */
+/* ---------- 3. Semantic tokens: DARK ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:              var(--cbh-obsidian);
-  --color-bg-sunken:       var(--cbh-d-obsidian-sunken);
-  --color-surface:         var(--cbh-d-umber-surface);
-  --color-surface-raised:  var(--cbh-d-umber-raised);
-  --color-inverse-bg:      var(--cbh-warm-ivory);
-  --color-inverse-text:    var(--cbh-obsidian);
+  --paper:      var(--cbh-black-plum);
+  --panel:      var(--cbh-dusk-plum);
+  --cream:      var(--cbh-cocoa-plum);
+  --ink:        var(--cbh-warm-ivory);
+  --muted:      var(--cbh-muted-dark);
+  --line:       var(--cbh-line-dark);
+  --action:     var(--cbh-burnt-orange);
+  --on-action:  #FFFFFF;
+  --mint:       var(--cbh-mint-dark);
+  --mint-ink:   var(--cbh-mint-ink-dark);
+  --gold:       var(--cbh-copper-amber);
+  --mast:       var(--cbh-dusk-plum);
+  --mast-text:  var(--cbh-mast-text-d);
+  --mast-soft:  var(--cbh-mint-ink-dark);
+  --wine:       var(--cbh-mint-dark);
+  --sage:       var(--cbh-cocoa-plum);
+  --utility:    var(--cbh-cocoa-plum);
+  --utility-ink: var(--cbh-warm-ivory);
+  --search:     var(--cbh-black-plum);
 
-  --color-border:          var(--cbh-dark-umber);
-  --color-border-strong:   var(--cbh-d-umber-gold-border); /* 3.9:1 on bg */
-  --color-divider:         var(--cbh-dark-umber);
+  --color-bg:              var(--paper);
+  --color-bg-sunken:       #1A0E17;
+  --color-surface:         var(--panel);
+  --color-surface-raised:  var(--cream);
+  --color-inverse-bg:      var(--mast);
+  --color-inverse-text:    var(--mast-text);
 
-  --color-text:            var(--cbh-warm-ivory);     /* 13.5:1 on bg */
-  --color-text-muted:      var(--cbh-d-ivory-muted);  /* 6.2:1 on bg, 5.5:1 on surface */
-  --color-text-decorative: var(--cbh-dark-umber);
-  --color-text-link:       var(--cbh-champagne-gold); /* 11.1:1 */
-  --color-text-link-hover: var(--cbh-d-gold-hover);
+  --color-border:          var(--line);
+  --color-border-strong:   #8C6276;
+  --color-divider:         var(--line);
 
-  --color-primary:         var(--cbh-champagne-gold);
-  --color-primary-hover:   var(--cbh-d-gold-hover);
-  --color-on-primary:      var(--cbh-obsidian);       /* 11.1:1 */
-  --color-primary-tint:    var(--cbh-dark-umber);
+  --color-text:            var(--ink);
+  --color-text-muted:      var(--muted);
+  --color-text-decorative: var(--line);
+  --color-text-link:       var(--cbh-gold-dark);
+  --color-text-link-hover: #F5B889;
 
-  --color-secondary:       transparent;               /* outline style */
-  --color-secondary-hover: var(--cbh-d-umber-raised);
-  --color-on-secondary:    var(--cbh-warm-ivory);
+  --color-primary:         var(--action);
+  --color-primary-hover:   #BF5827;
+  --color-on-primary:      var(--on-action);
+  --color-primary-tint:    var(--mint);
 
-  --color-accent:          var(--cbh-champagne-gold);
-  --color-accent-strong:   var(--cbh-champagne-gold);
-  --color-on-accent:       var(--cbh-obsidian);
-  --color-focus-ring:      var(--cbh-champagne-gold);
+  --color-secondary:       var(--panel);
+  --color-secondary-hover: var(--cream);
+  --color-on-secondary:    var(--ink);
 
-  --color-success-text:    var(--cbh-warm-ivory);
-  --color-success-bg:      var(--cbh-dark-umber);
-  --color-warning-text:    var(--cbh-champagne-gold);
-  --color-warning-bg:      var(--cbh-d-umber-raised);
-  --color-danger:          var(--cbh-velvet-crimson); /* FILL only, with ivory text (5.3:1) */
-  --color-danger-hover:    #B03234;
-  --color-on-danger:       var(--cbh-warm-ivory);
-  --color-danger-text:     var(--cbh-d-crimson-text-d); /* 6.0:1 on bg */
-  --color-danger-bg:       var(--cbh-d-crimson-tint-d);
-  --color-info-text:       var(--cbh-warm-ivory);
-  --color-info-bg:         var(--cbh-d-umber-surface);
+  --color-accent:          var(--gold);
+  --color-accent-strong:   var(--mint);
+  --color-on-accent:       #FFFFFF;
+  --color-focus-ring:      var(--cbh-gold-dark);
 
-  --color-overlay:         rgba(0, 0, 0, 0.65);
-  --color-image-scrim:     linear-gradient(to top, rgba(13,11,10,.75), rgba(13,11,10,0));
+  --color-success-text:    #B7E4C7;
+  --color-success-bg:      #243E32;
+  --color-warning-text:    var(--cbh-mint-ink-dark);
+  --color-warning-bg:      var(--mint);
+  --color-danger:          #B83B3D;
+  --color-danger-hover:    #CC484A;
+  --color-on-danger:       #FFFFFF;
+  --color-danger-text:     #F3A8A8;
+  --color-danger-bg:       #421B22;
+  --color-info-text:       var(--mint-ink);
+  --color-info-bg:         var(--mint);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
-  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.40), 0 24px 56px rgba(0, 0, 0, 0.55);
+  --color-overlay:         rgba(16, 8, 14, 0.72);
+  --color-image-scrim:     linear-gradient(to top, rgba(35, 20, 32, 0.78), rgba(35, 20, 32, 0));
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 14px 28px -10px rgba(0, 0, 0, 0.55);
 }
 
-/* ---------- 4. Non-colour tokens (theme independent) ---------- */
+/* ---------- 4. Typography & Layout tokens ---------- */
 :root {
-  /* Typography */
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
-  --font-ethiopic-fallback: "Noto Sans Ethiopic";
+  --font-display:  "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-wordmark: "Fraunces", Georgia, serif;
+  --font-body:     "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
 
-  --fs-xs:   0.75rem;   /* 12 */
-  --fs-sm:   0.875rem;  /* 14 */
-  --fs-base: 1rem;      /* 16 */
-  --fs-md:   1.125rem;  /* 18 */
-  --fs-lg:   1.25rem;   /* 20 */
-  --fs-xl:   1.5rem;    /* 24 — display font allowed from here up */
-  --fs-2xl:  2rem;      /* 32 */
-  --fs-3xl:  clamp(2rem, 1.4rem + 2vw, 2.75rem);   /* 32–44 */
-  --fs-4xl:  clamp(2.5rem, 1.6rem + 3.6vw, 4rem);  /* 40–64 hero */
+  --fs-xs:   0.75rem;   /* 12px */
+  --fs-sm:   0.875rem;  /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md:   1.125rem;  /* 18px */
+  --fs-lg:   1.25rem;   /* 20px */
+  --fs-xl:   1.5rem;    /* 24px */
+  --fs-2xl:  2rem;      /* 32px */
+  --fs-3xl:  clamp(1.85rem, 1.3rem + 1.8vw, 2.5rem); /* 29–40px */
+  --fs-4xl:  clamp(2rem, 1.5rem + 2.2vw, 3rem);       /* 32–48px */
 
-  --fw-regular: 400;
-  --fw-medium:  500;
-  --fw-bold:    700;
-  --fw-display: 600;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-display:  600;
 
   --lh-tight:  1.15;
-  --lh-snug:   1.3;
+  --lh-snug:   1.25;
   --lh-normal: 1.5;
-  --lh-loose:  1.7;
+  --lh-loose:  1.65;
 
-  --ls-eyebrow: 0.12em;
-  --ls-display: -0.01em;
+  --ls-eyebrow: 0.13em;
+  --ls-display: -0.03em;
 
-  /* Spacing (4 px base) */
   --space-0: 0;
-  --space-1: 0.25rem;  /*  4 */
-  --space-2: 0.5rem;   /*  8 */
-  --space-3: 0.75rem;  /* 12 */
-  --space-4: 1rem;     /* 16 */
-  --space-5: 1.5rem;   /* 24 */
-  --space-6: 2rem;     /* 32 */
-  --space-7: 3rem;     /* 48 */
-  --space-8: 4rem;     /* 64 */
-  --space-9: 6rem;     /* 96 */
-  --space-10: 8rem;    /* 128 */
-  --gutter-mobile: 1rem;
-  --gutter-desktop: 1.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --gutter-mobile: 1.25rem;
+  --gutter-desktop: 3rem;
 
-  /* Layout */
-  --container-max: 1200px;
-  --container-narrow: 720px;
-  --header-height: 64px;
+  --container-max: 1440px;
+  --container-narrow: 760px;
   --sidebar-width: 248px;
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
   --radius-pill: 999px;
 
-  /* Borders */
   --border-width: 1px;
   --border-width-strong: 2px;
 
-  /* Motion */
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
   --dur-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Elevation order */
   --z-base: 0;
   --z-sticky: 100;
   --z-dropdown: 200;
@@ -236,15 +259,13 @@
   --z-modal: 400;
   --z-toast: 500;
 
-  /* Sizing */
   --tap-min: 44px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Image ratios */
-  --ratio-card: 4 / 3;
-  --ratio-cover: 21 / 9;
-  --ratio-cover-mobile: 16 / 9;
+  --ratio-card: 1.64 / 1;
+  --ratio-cover: 3 / 1;
+  --ratio-cover-mobile: 1.85 / 1;
   --ratio-square: 1 / 1;
 }
 

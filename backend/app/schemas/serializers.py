@@ -48,19 +48,41 @@ def _primary_url(path: str | None, size: str = "card") -> str | None:
     return urls[size] if urls else None
 
 
+def _serialize_listing_preview(lst) -> dict:
+    first_img = lst.images[0] if getattr(lst, "images", None) else None
+    thumb_url = _primary_url(first_img.file_path, "thumb") if first_img else None
+    return {
+        "id": lst.id,
+        "name": lst.name,
+        "listing_type": lst.listing_type.value if hasattr(lst.listing_type, "value") else lst.listing_type,
+        "price": float(lst.price) if lst.price is not None else None,
+        "price_note": lst.price_note,
+        "accepts_bookings": lst.accepts_bookings,
+        "availability_status": (
+            lst.availability_status.value
+            if hasattr(lst.availability_status, "value")
+            else lst.availability_status
+        ),
+        "thumb_url": thumb_url,
+    }
+
+
 def serialize_business_summary(biz) -> dict:
     desc = biz.description or ""
     short_desc = desc[:140] + ("…" if len(desc) > 140 else "")
+    active_listings = [lst for lst in (biz.listings or []) if not lst.is_archived]
     return {
         "id": biz.id,
         "name": biz.name,
         "category": {"id": biz.category.id, "name": biz.category.name} if biz.category else None,
         "short_description": short_desc,
         "location_description": biz.location_description,
+        "opening_hours": biz.opening_hours,
         "logo_url": _primary_url(biz.logo_path, "thumb"),
         "cover_url": _primary_url(biz.cover_path, "card"),
         "rating_avg": float(biz.rating_avg) if biz.rating_avg is not None else None,
         "rating_count": biz.rating_count,
+        "listings_preview": [_serialize_listing_preview(lst) for lst in active_listings[:2]],
     }
 
 
