@@ -1,3 +1,17 @@
+const FIGMA_CATEGORY_LABELS = {
+  'Food and beverages': 'Food & Drinks',
+  'Clothing and fashion': 'Fashion',
+  'Beauty services': 'Beauty & Personal Care',
+  'Tutoring and academic support': 'Education & Tutoring',
+  'Digital services': 'Digital Services',
+  Other: 'Other Services',
+};
+
+export function displayCategoryName(name) {
+  if (!name) return '';
+  return FIGMA_CATEGORY_LABELS[name] || name;
+}
+
 export function formatPrice(price) {
   if (price === null || price === undefined) return null;
   const num = Number(price);

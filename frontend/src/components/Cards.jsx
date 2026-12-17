@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../utils/format';
+import { displayCategoryName, formatPrice } from '../utils/format';
 import { ImageWithFallback, Price, StatusBadge } from './Primitives';
 
 export function BusinessCard({ business }) {
@@ -12,7 +12,7 @@ export function BusinessCard({ business }) {
           ratio="var(--ratio-card)"
           icon="bi-shop"
         />
-        <span className="cbh-hero-card-badge">{business.category?.name || 'Business'}</span>
+        <span className="cbh-hero-card-badge">{displayCategoryName(business.category?.name) || 'Business'}</span>
         {business.logo_url && (
           <div className="cbh-logo-badge">
             <img src={business.logo_url} alt="" loading="lazy" />
@@ -59,7 +59,7 @@ export function ExploreBusinessCard({ business }) {
           icon="bi-shop"
           className="h-100"
         />
-        <span className="cbh-hero-card-badge">{business.category?.name || 'Business'}</span>
+        <span className="cbh-hero-card-badge">{displayCategoryName(business.category?.name) || 'Business'}</span>
       </Link>
 
       <div className="d-flex flex-column justify-content-between gap-3 min-w-0">

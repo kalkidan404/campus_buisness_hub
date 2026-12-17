@@ -218,7 +218,7 @@ export function BusinessProfilePage() {
                 </span>
               )}
             </div>
-            <h1 className="cbh-h1 m-0">{biz.name}</h1>
+            <h1 className="cbh-profile-title m-0">{biz.name}</h1>
             <div className="d-flex flex-wrap align-items-center gap-3 mt-2 small">
               <a href="#reviews" className="text-decoration-none">
                 <RatingStars rating={biz.rating_avg} count={biz.rating_count} />
@@ -257,7 +257,7 @@ export function BusinessProfilePage() {
 
         <section className="mb-5">
           <h2 className="cbh-h3 mb-2">About</h2>
-          <p className="cbh-measure" style={{ whiteSpace: 'pre-line' }}>
+          <p className="cbh-measure cbh-profile-desc" style={{ whiteSpace: 'pre-line' }}>
             {biz.description}
           </p>
         </section>

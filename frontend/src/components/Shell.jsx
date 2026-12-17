@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { displayCategoryName } from '../utils/format';
 import { Button, IconButton, ThemeToggle } from './Primitives';
 
 export function NotificationBell() {
@@ -81,7 +82,7 @@ function CampusHubWordmark() {
         Campus Hub
       </text>
       <path
-        d="M 118 58 Q 165 64 212 58"
+        d="M 100 57 Q 165 63 230 57"
         fill="none"
         stroke="var(--gold)"
         strokeWidth="2"
@@ -91,6 +92,15 @@ function CampusHubWordmark() {
   );
 }
 
+const DEFAULT_CATEGORIES = [
+  { id: 1, name: 'Food and beverages' },
+  { id: 2, name: 'Clothing and fashion' },
+  { id: 3, name: 'Beauty services' },
+  { id: 4, name: 'Tutoring and academic support' },
+  { id: 5, name: 'Digital services' },
+  { id: 6, name: 'Other' },
+];
+
 export function AppHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -99,14 +109,16 @@ export function AppHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [hoveredCat, setHoveredCat] = useState(null);
   const accountRef = useRef(null);
 
   useEffect(() => {
     api
       .get('/categories', { suppressAuthRedirect: true })
-      .then((cats) => setCategories(cats || []))
+      .then((cats) => {
+        if (Array.isArray(cats) && cats.length > 0) setCategories(cats);
+      })
       .catch(() => {});
   }, []);
 
@@ -168,9 +180,13 @@ export function AppHeader() {
             <NotificationBell />
             <ThemeToggle />
 
-            {user?.role === 'student' && (
-              <Link to="/my/bookings" className="cbh-utility-tab gap-2 ms-1" aria-label="My Bookings">
-                <i className="bi bi-calendar-check" style={{ fontSize: 16 }} aria-hidden="true" />
+            {(!user || user.role === 'student') && (
+              <Link
+                to={user ? '/my/bookings' : '/login?next=/my/bookings'}
+                className="cbh-utility-tab gap-2 ms-1"
+                aria-label="My Bookings"
+              >
+                <i className="bi bi-calendar" style={{ fontSize: 16 }} aria-hidden="true" />
                 <span className="d-none d-lg-inline">My Bookings</span>
               </Link>
             )}
@@ -302,7 +318,7 @@ export function AppHeader() {
           <div className="cbh-cat-list">
             <Link
               to="/businesses"
-              className={`cbh-cat-tab ${location.pathname === '/businesses' && !activeCategoryId ? 'active' : ''}`}
+              className={`cbh-cat-tab ${(location.pathname === '/' || location.pathname === '/businesses') && !activeCategoryId ? 'active' : ''}`}
               onMouseEnter={() => setHoveredCat(null)}
             >
               ALL
@@ -314,7 +330,7 @@ export function AppHeader() {
                 className={`cbh-cat-tab ${activeCategoryId === String(cat.id) ? 'active' : ''}`}
                 onMouseEnter={() => setHoveredCat(cat)}
               >
-                {cat.name}
+                {displayCategoryName(cat.name)}
               </Link>
             ))}
           </div>
@@ -326,7 +342,7 @@ export function AppHeader() {
               <div className="row align-items-center g-4">
                 <div className="col-md-5">
                   <div className="cbh-eyebrow mb-2">Browse Campus Hub</div>
-                  <h3 className="cbh-h2 mb-3">{hoveredCat.name}</h3>
+                  <h3 className="cbh-h2 mb-3">{displayCategoryName(hoveredCat.name)}</h3>
                   <Link
                     to={`/businesses?category_id=${hoveredCat.id}`}
                     className="cbh-btn cbh-btn-primary cbh-btn-sm"
@@ -345,7 +361,7 @@ export function AppHeader() {
                     <div>
                       <div className="small opacity-75">AAU 4 Kilo Directory</div>
                       <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>
-                        Discover {hoveredCat.name}
+                        Discover {displayCategoryName(hoveredCat.name)}
                       </div>
                     </div>
                     <i className="bi bi-arrow-up-right" style={{ fontSize: 22 }} aria-hidden="true" />
@@ -388,7 +404,7 @@ export function AppHeader() {
                   className="cbh-dropdown-item"
                   onClick={() => setMobileOpen(false)}
                 >
-                  {cat.name}
+                  {displayCategoryName(cat.name)}
                 </Link>
               ))}
               <hr className="my-2" style={{ borderColor: 'var(--line)' }} />

@@ -6,6 +6,7 @@ import { Pagination } from '../components/Pagination';
 import { Button } from '../components/Primitives';
 import { CategoryChip, SearchField } from '../components/SearchField';
 import { EmptyState, ErrorState, SkeletonCard } from '../components/States';
+import { displayCategoryName } from '../utils/format';
 
 export function MarketplacePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -118,7 +119,7 @@ export function MarketplacePage() {
         {categories.map((cat) => (
           <CategoryChip
             key={cat.id}
-            label={cat.name}
+            label={displayCategoryName(cat.name)}
             selected={urlCat === String(cat.id)}
             onClick={() => updateParam('category_id', String(cat.id))}
           />

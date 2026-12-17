@@ -16,7 +16,7 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--fs-base);
+  font-size: 0.875rem;
   line-height: var(--lh-normal);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -101,6 +101,26 @@ h1[tabindex="-1"]:focus {
   .cbh-h1 {
     font-size: 39px;
   }
+}
+
+.cbh-profile-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  color: var(--ink);
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .cbh-profile-title {
+    font-size: 48px;
+  }
+}
+
+.cbh-profile-desc {
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .cbh-h2 {
@@ -248,7 +268,7 @@ h1[tabindex="-1"]:focus {
 .cbh-utility-tab.active {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   border-bottom-color: var(--mast);
 }
 
@@ -304,7 +324,7 @@ h1[tabindex="-1"]:focus {
 }
 
 .cbh-wordmark-svg {
-  width: clamp(172px, 46vw, 270px);
+  width: clamp(172px, 53vw, 280px);
   height: auto;
   display: block;
 }
@@ -316,7 +336,7 @@ h1[tabindex="-1"]:focus {
   max-width: 100%;
   height: 44px;
   background: var(--search);
-  border: 1px solid var(--line);
+  border: none;
   border-radius: var(--radius-xs);
   padding-inline: 0.75rem;
   gap: 0.5rem;
@@ -348,7 +368,7 @@ h1[tabindex="-1"]:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 1.25rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -575,7 +595,7 @@ h1[tabindex="-1"]:focus {
 .cbh-hero-card-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(20px, 2.5vw, 28px);
+  font-size: clamp(20px, 3vw, 29px);
   line-height: 1.15;
   margin: 0 0 0.25rem;
   color: var(--ink);
@@ -676,7 +696,7 @@ h1[tabindex="-1"]:focus {
 .cbh-explore-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: 30px;
   line-height: 1.15;
   color: var(--ink);
   text-decoration: none;
@@ -852,7 +872,7 @@ h1[tabindex="-1"]:focus {
   min-height: var(--tap-min);
   padding: 0.55rem 1.15rem;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 700;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
@@ -1045,7 +1065,7 @@ h1[tabindex="-1"]:focus {
   min-height: var(--tap-min);
   padding: 0.55rem 0.85rem;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--ink);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -1107,7 +1127,7 @@ h1[tabindex="-1"]:focus {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   padding: 0.5rem 2.4rem 0.5rem 2.35rem;
   outline: none;
 }
@@ -1209,7 +1229,7 @@ h1[tabindex="-1"]:focus {
   border-radius: var(--radius-md);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
